@@ -1,0 +1,199 @@
+{
+  "domain": "othello",
+  "tier": "champ",
+  "v6_backend": "native_meta",
+  "params": 5450801,
+  "world_size": 4,
+  "global_batch_size": 8192,
+  "peak_lr": 0.004242640687119286,
+  "lr_schedule": "wsd",
+  "mup_param_groups": [
+    {
+      "name": "mup_hidden_decay",
+      "lr": 0.0010606601717798214,
+      "weight_decay": 0.01,
+      "tensors": 114
+    },
+    {
+      "name": "mup_input_decay",
+      "lr": 0.004242640687119286,
+      "weight_decay": 0.01,
+      "tensors": 8
+    },
+    {
+      "name": "mup_no_decay",
+      "lr": 0.004242640687119286,
+      "weight_decay": 0.0,
+      "tensors": 157
+    }
+  ],
+  "flash_ctc_active": false,
+  "compile_active": true,
+  "distill_teacher": null,
+  "distill_teacher_params": 0,
+  "distill_alpha": 0.0,
+  "distill_temp": 0.0,
+  "best_val_mae": 2.7908376126841516,
+  "best_metrics": {
+    "epoch": 4,
+    "completed_epoch": 4,
+    "global_step": 14624,
+    "elapsed_sec": 4929.66,
+    "train_loss": 5.7839,
+    "train_mae": 3.0738,
+    "val_main": {
+      "num_positions": 59796,
+      "mae_score": 2.7908376126841516,
+      "le2_acc": 0.47680446852632286,
+      "wdl_acc": 0.9292427587129574,
+      "policy_top1_acc": 0.0,
+      "policy_count": 0,
+      "ownership_acc": 0.0
+    },
+    "val_aux": {
+      "num_positions": 50364,
+      "mae_score": 3.7501338340378143,
+      "le2_acc": 0.38934556429195455,
+      "wdl_acc": 0.9114049718052577,
+      "policy_top1_acc": 0.6007465650067508,
+      "policy_count": 50364,
+      "ownership_acc": 0.0
+    }
+  },
+  "last_metrics": {
+    "epoch": 4,
+    "completed_epoch": 4,
+    "global_step": 14624,
+    "elapsed_sec": 4929.66,
+    "train_loss": 5.7839,
+    "train_mae": 3.0738,
+    "val_main": {
+      "num_positions": 59796,
+      "mae_score": 2.7908376126841516,
+      "le2_acc": 0.47680446852632286,
+      "wdl_acc": 0.9292427587129574,
+      "policy_top1_acc": 0.0,
+      "policy_count": 0,
+      "ownership_acc": 0.0
+    },
+    "val_aux": {
+      "num_positions": 50364,
+      "mae_score": 3.7501338340378143,
+      "le2_acc": 0.38934556429195455,
+      "wdl_acc": 0.9114049718052577,
+      "policy_top1_acc": 0.6007465650067508,
+      "policy_count": 50364,
+      "ownership_acc": 0.0
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "completed_epoch": 1,
+      "global_step": 3656,
+      "elapsed_sec": 1258.63,
+      "train_loss": 9.88459,
+      "train_mae": 5.24145,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_score": 3.4317547249964657,
+        "le2_acc": 0.3903772827613887,
+        "wdl_acc": 0.9185229781256271,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "ownership_acc": 0.0
+      },
+      "val_aux": {
+        "num_positions": 50364,
+        "mae_score": 4.387806301375983,
+        "le2_acc": 0.32096338654594553,
+        "wdl_acc": 0.9016758001747279,
+        "policy_top1_acc": 0.5318481455007545,
+        "policy_count": 50364,
+        "ownership_acc": 0.0
+      }
+    },
+    {
+      "epoch": 2,
+      "completed_epoch": 2,
+      "global_step": 7312,
+      "elapsed_sec": 2481.89,
+      "train_loss": 6.66357,
+      "train_mae": 3.54287,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_score": 3.043038556995069,
+        "le2_acc": 0.4391598100207372,
+        "wdl_acc": 0.9252960064218342,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "ownership_acc": 0.0
+      },
+      "val_aux": {
+        "num_positions": 50364,
+        "mae_score": 3.987990228984555,
+        "le2_acc": 0.3621237391787785,
+        "wdl_acc": 0.9076125804145818,
+        "policy_top1_acc": 0.5726113890874434,
+        "policy_count": 50364,
+        "ownership_acc": 0.0
+      }
+    },
+    {
+      "epoch": 3,
+      "completed_epoch": 3,
+      "global_step": 10968,
+      "elapsed_sec": 3706.55,
+      "train_loss": 6.14488,
+      "train_mae": 3.26593,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_score": 2.8796741802785393,
+        "le2_acc": 0.46111780052177403,
+        "wdl_acc": 0.9284400294334069,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "ownership_acc": 0.0
+      },
+      "val_aux": {
+        "num_positions": 50364,
+        "mae_score": 3.834132916421188,
+        "le2_acc": 0.3795965372091176,
+        "wdl_acc": 0.9100548010483679,
+        "policy_top1_acc": 0.5919505996346597,
+        "policy_count": 50364,
+        "ownership_acc": 0.0
+      }
+    },
+    {
+      "epoch": 4,
+      "completed_epoch": 4,
+      "global_step": 14624,
+      "elapsed_sec": 4929.66,
+      "train_loss": 5.7839,
+      "train_mae": 3.0738,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_score": 2.7908376126841516,
+        "le2_acc": 0.47680446852632286,
+        "wdl_acc": 0.9292427587129574,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "ownership_acc": 0.0
+      },
+      "val_aux": {
+        "num_positions": 50364,
+        "mae_score": 3.7501338340378143,
+        "le2_acc": 0.38934556429195455,
+        "wdl_acc": 0.9114049718052577,
+        "policy_top1_acc": 0.6007465650067508,
+        "policy_count": 50364,
+        "ownership_acc": 0.0
+      }
+    }
+  ],
+  "checkpoints": {
+    "ema_best": "runs/metazero_world1_v2_run017/phase2_pretrain/ema_best.pt",
+    "last": "runs/metazero_world1_v2_run017/phase2_pretrain/last.pt"
+  }
+}

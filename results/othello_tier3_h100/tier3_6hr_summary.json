@@ -1,0 +1,311 @@
+{
+  "config": {
+    "total_hours": 6.0,
+    "num_gpus": 4,
+    "tier": "xl",
+    "out_dir": "/workspace/othello/runs/tier3_4xh100_6hr",
+    "mmap_dir": "/workspace/othello/dev/shm/othello_data/tier3_mmap",
+    "l17_zip": "/workspace/othello/data/egaroucid/Egaroucid_Train_Data.zip",
+    "l11_zip": "/workspace/othello/data/egaroucid/Egaroucid_Train_Data_v0002_0.zip",
+    "max_l17": 25000000,
+    "max_l11": 3000000,
+    "pretrain_epochs": 4,
+    "batch_size_per_gpu": 1024,
+    "max_rl_gens": 20,
+    "games_per_gen": 20000,
+    "concurrent_games_per_gpu": 32,
+    "full_sims": 1024,
+    "fast_sims": 192,
+    "selfplay_exact_empties": 20,
+    "gauntlet_exact_empties": 22,
+    "gauntlet_exact_threads": 0,
+    "rl_epochs_per_gen": 2,
+    "rl_lr": 0.0001,
+    "anchor_mix_ratio": 0.45,
+    "kl_ref_weight": 0.05,
+    "gate_games": 60,
+    "gate_min_score": 0.525,
+    "spsa_iters": 24,
+    "spsa_openings": 12,
+    "enable_frontier_distill": false,
+    "enable_xot_book": false,
+    "book_openings": 200,
+    "book_plies": 4,
+    "gauntlet_opponents": "edax:15,edax:18,edax:21,egaroucid:1s,egaroucid:5s",
+    "gauntlet_games": 60,
+    "gauntlet_sims": 1024,
+    "dry_run": false,
+    "smoke": false,
+    "resume": false,
+    "device": "auto",
+    "seed": 42,
+    "worker_selfplay": false,
+    "worker_spsa": false,
+    "worker_book": false,
+    "worker_gauntlet": false,
+    "worker_rank": 0,
+    "worker_world_size": 1,
+    "worker_gen_idx": 1,
+    "worker_ckpt": null,
+    "worker_out": null,
+    "worker_opponent": "",
+    "concurrent_games": 32,
+    "spsa_json": null,
+    "book_npz": null
+  },
+  "phase_budgets_min": {
+    "phase1_mmap_pack": 5.0,
+    "phase2_pretrain_xl": 35.0,
+    "phase3_rl_flywheel": 240.0,
+    "phase4_distill_tune_book": 20.0,
+    "phase5_championship_gauntlet": 60.0
+  },
+  "phases": {
+    "phase1_mmap_pack": {
+      "status": "completed",
+      "elapsed_sec": 55.8,
+      "out_dir": "/workspace/othello/dev/shm/othello_data/tier3_mmap",
+      "record_bytes": 30,
+      "seed": 42,
+      "d4_canonical_zero_leakage": true,
+      "l11": {
+        "games_replayed": 80000,
+        "train_positions": 3000781,
+        "val_positions": 50364,
+        "train_excluded_val_overlap": 425,
+        "train_bin": "/workspace/othello/dev/shm/othello_data/tier3_mmap/train_l11.bin",
+        "val_bin": "/workspace/othello/dev/shm/othello_data/tier3_mmap/val_l11.bin",
+        "elapsed_sec": 5.15
+      },
+      "l17": {
+        "train_positions": 23952441,
+        "val_positions": 59796,
+        "train_excluded_val_overlap": 1680,
+        "val_excluded_l11_train_overlap": 161,
+        "train_bin": "/workspace/othello/dev/shm/othello_data/tier3_mmap/train_l17.bin",
+        "val_bin": "/workspace/othello/dev/shm/othello_data/tier3_mmap/val_l17.bin",
+        "elapsed_sec": 48.51
+      },
+      "total_val_canonical_hashes": 107735,
+      "train_manifest": "/workspace/othello/dev/shm/othello_data/tier3_mmap/train_manifest.json",
+      "train_shards": [
+        "train_l17.bin",
+        "train_l11.bin"
+      ],
+      "total_elapsed_sec": 55.79
+    },
+    "phase2_pretrain_xl": {
+      "status": "completed",
+      "elapsed_sec": 2359.58,
+      "best_ckpt": "/workspace/othello/runs/tier3_4xh100_6hr/phase2_pretrain_xl/ema_best.pt"
+    },
+    "phase3_rl_flywheel": {
+      "status": "completed",
+      "elapsed_sec": 15742.71,
+      "champion_ckpt": "/workspace/othello/runs/tier3_4xh100_6hr/phase3_rl_flywheel/champion_best.pt",
+      "generations_completed": 7,
+      "generations": [
+        {
+          "gen": 1,
+          "sliding_shards": 4,
+          "gate": {
+            "games": 60,
+            "wins": 28,
+            "draws": 3,
+            "losses": 29,
+            "score": 0.4917,
+            "elo": -5.79,
+            "promoted": false
+          },
+          "elapsed_total_min": 73.17
+        },
+        {
+          "gen": 2,
+          "sliding_shards": 8,
+          "gate": {
+            "games": 60,
+            "wins": 26,
+            "draws": 6,
+            "losses": 28,
+            "score": 0.4833,
+            "elo": -11.59,
+            "promoted": false
+          },
+          "elapsed_total_min": 107.88
+        },
+        {
+          "gen": 3,
+          "sliding_shards": 12,
+          "gate": {
+            "games": 60,
+            "wins": 30,
+            "draws": 3,
+            "losses": 27,
+            "score": 0.525,
+            "elo": 17.39,
+            "promoted": true
+          },
+          "elapsed_total_min": 145.97
+        },
+        {
+          "gen": 4,
+          "sliding_shards": 16,
+          "gate": {
+            "games": 60,
+            "wins": 30,
+            "draws": 4,
+            "losses": 26,
+            "score": 0.5333,
+            "elo": 23.2,
+            "promoted": true
+          },
+          "elapsed_total_min": 187.98
+        },
+        {
+          "gen": 5,
+          "sliding_shards": 20,
+          "gate": {
+            "games": 60,
+            "wins": 27,
+            "draws": 3,
+            "losses": 30,
+            "score": 0.475,
+            "elo": -17.39,
+            "promoted": false
+          },
+          "elapsed_total_min": 233.65
+        },
+        {
+          "gen": 6,
+          "sliding_shards": 20,
+          "gate": {
+            "games": 60,
+            "wins": 31,
+            "draws": 2,
+            "losses": 27,
+            "score": 0.5333,
+            "elo": 23.2,
+            "promoted": true
+          },
+          "elapsed_total_min": 271.66
+        },
+        {
+          "gen": 7,
+          "sliding_shards": 20,
+          "gate": {
+            "games": 60,
+            "wins": 31,
+            "draws": 2,
+            "losses": 27,
+            "score": 0.5333,
+            "elo": 23.2,
+            "promoted": true
+          },
+          "elapsed_total_min": 302.63
+        }
+      ]
+    },
+    "phase4_distill_tune_book": {
+      "status": "completed",
+      "elapsed_sec": 194.12,
+      "spsa_rc": 0,
+      "spsa_json": "/workspace/othello/runs/tier3_4xh100_6hr/phase4_distill_tune_book/spsa_best.json",
+      "distill_rc": null,
+      "frontier_fast_ckpt": null,
+      "book_rc": null,
+      "xot_book_npz": null
+    },
+    "phase5_championship_gauntlet": {
+      "status": "completed",
+      "elapsed_sec": 1634.5,
+      "results": [
+        {
+          "opponent": "Edax-L15",
+          "spec": "edax:15",
+          "status": "completed",
+          "games": 60,
+          "wins": 30,
+          "draws": 6,
+          "losses": 24,
+          "score_rate": 0.55,
+          "avg_disc_diff": -2.233,
+          "elo": 34.86,
+          "elo_ci95": [
+            -22.78,
+            94.49
+          ],
+          "elapsed_sec": 487.58
+        },
+        {
+          "opponent": "Edax-L18",
+          "spec": "edax:18",
+          "status": "completed",
+          "games": 60,
+          "wins": 27,
+          "draws": 2,
+          "losses": 31,
+          "score_rate": 0.4667,
+          "avg_disc_diff": -3.267,
+          "elo": -23.2,
+          "elo_ci95": [
+            -87.64,
+            39.67
+          ],
+          "elapsed_sec": 517.65
+        },
+        {
+          "opponent": "Edax-L21",
+          "spec": "edax:21",
+          "status": "completed",
+          "games": 60,
+          "wins": 21,
+          "draws": 5,
+          "losses": 34,
+          "score_rate": 0.3917,
+          "avg_disc_diff": -5.267,
+          "elo": -76.49,
+          "elo_ci95": [
+            -137.89,
+            -19.5
+          ],
+          "elapsed_sec": 1091.77
+        },
+        {
+          "opponent": "Egaroucid-1s(L15)",
+          "spec": "egaroucid:1s",
+          "status": "completed",
+          "games": 60,
+          "wins": 21,
+          "draws": 7,
+          "losses": 32,
+          "score_rate": 0.4083,
+          "avg_disc_diff": -3.4,
+          "elo": -64.42,
+          "elo_ci95": [
+            -115.3,
+            -16.16
+          ],
+          "elapsed_sec": 317.27
+        },
+        {
+          "opponent": "Egaroucid-5s(L21)",
+          "spec": "egaroucid:5s",
+          "status": "completed",
+          "games": 60,
+          "wins": 15,
+          "draws": 6,
+          "losses": 39,
+          "score_rate": 0.3,
+          "avg_disc_diff": -4.767,
+          "elo": -147.19,
+          "elo_ci95": [
+            -232.47,
+            -76.1
+          ],
+          "elapsed_sec": 532.48
+        }
+      ]
+    }
+  },
+  "total_elapsed_min": 333.11
+}

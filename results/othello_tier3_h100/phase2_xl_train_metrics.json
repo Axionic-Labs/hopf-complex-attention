@@ -1,0 +1,154 @@
+{
+  "tier": "xl",
+  "world_size": 4,
+  "global_batch_size": 4096,
+  "peak_lr": 0.0025,
+  "lr_schedule": "wsd",
+  "triton_train_active": true,
+  "profile": {
+    "params": 1748290,
+    "module_macs": 3665952,
+    "physics_op_macs": 244490688,
+    "total_macs": 248156640,
+    "laminar_macs": 248156640,
+    "expected_macs_25pct_z2": 248156640,
+    "stage0_macs": 3994080
+  },
+  "best_val_mae": 2.9335823076944685,
+  "best_metrics": {
+    "epoch": 3,
+    "completed_epoch": 2,
+    "global_step": 14600,
+    "elapsed_sec": 2348.43,
+    "train_loss": 3.54099,
+    "train_mae": 3.15701,
+    "val_main": {
+      "num_positions": 59796,
+      "mae_overall": 2.9335823076944685,
+      "wdl_acc": 0.927888153053716,
+      "policy_top1_acc": 0.0,
+      "policy_count": 0,
+      "mae_midgame_25_56e": 2.9560759071378797,
+      "mae_endgame_4_24e": 2.904930252259707
+    },
+    "val_l11": {
+      "num_positions": 50364,
+      "mae_overall": 3.882250972684482,
+      "wdl_acc": 0.9093598602176157,
+      "policy_top1_acc": 0.5844650941148439,
+      "policy_count": 50364,
+      "mae_midgame_25_56e": 4.730068555939252,
+      "mae_endgame_4_24e": 3.0489202664824866
+    }
+  },
+  "last_metrics": {
+    "epoch": 3,
+    "completed_epoch": 2,
+    "global_step": 14600,
+    "elapsed_sec": 2348.43,
+    "train_loss": 3.54099,
+    "train_mae": 3.15701,
+    "val_main": {
+      "num_positions": 59796,
+      "mae_overall": 2.9335823076944685,
+      "wdl_acc": 0.927888153053716,
+      "policy_top1_acc": 0.0,
+      "policy_count": 0,
+      "mae_midgame_25_56e": 2.9560759071378797,
+      "mae_endgame_4_24e": 2.904930252259707
+    },
+    "val_l11": {
+      "num_positions": 50364,
+      "mae_overall": 3.882250972684482,
+      "wdl_acc": 0.9093598602176157,
+      "policy_top1_acc": 0.5844650941148439,
+      "policy_count": 50364,
+      "mae_midgame_25_56e": 4.730068555939252,
+      "mae_endgame_4_24e": 3.0489202664824866
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "completed_epoch": 1,
+      "global_step": 6580,
+      "elapsed_sec": 1063.4,
+      "train_loss": 5.07499,
+      "train_mae": 4.40152,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_overall": 3.2190166557343143,
+        "wdl_acc": 0.9225533480500367,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "mae_midgame_25_56e": 3.1682613936956123,
+        "mae_endgame_4_24e": 3.2836679581481065
+      },
+      "val_l11": {
+        "num_positions": 50364,
+        "mae_overall": 4.161978574299413,
+        "wdl_acc": 0.9057858788023191,
+        "policy_top1_acc": 0.552080851401795,
+        "policy_count": 50364,
+        "mae_midgame_25_56e": 4.901289894230829,
+        "mae_endgame_4_24e": 3.435300137875676
+      }
+    },
+    {
+      "epoch": 2,
+      "completed_epoch": 2,
+      "global_step": 13160,
+      "elapsed_sec": 2109.04,
+      "train_loss": 3.72006,
+      "train_mae": 3.29196,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_overall": 2.9662091875723817,
+        "wdl_acc": 0.9272192119874239,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "mae_midgame_25_56e": 2.9840153940073146,
+        "mae_endgame_4_24e": 2.9435279017048144
+      },
+      "val_l11": {
+        "num_positions": 50364,
+        "mae_overall": 3.9117714772297516,
+        "wdl_acc": 0.9078905567468827,
+        "policy_top1_acc": 0.5817051862441427,
+        "policy_count": 50364,
+        "mae_midgame_25_56e": 4.744968316971885,
+        "mae_endgame_4_24e": 3.0928117505837305
+      }
+    },
+    {
+      "epoch": 3,
+      "completed_epoch": 2,
+      "global_step": 14600,
+      "elapsed_sec": 2348.43,
+      "train_loss": 3.54099,
+      "train_mae": 3.15701,
+      "val_main": {
+        "num_positions": 59796,
+        "mae_overall": 2.9335823076944685,
+        "wdl_acc": 0.927888153053716,
+        "policy_top1_acc": 0.0,
+        "policy_count": 0,
+        "mae_midgame_25_56e": 2.9560759071378797,
+        "mae_endgame_4_24e": 2.904930252259707
+      },
+      "val_l11": {
+        "num_positions": 50364,
+        "mae_overall": 3.882250972684482,
+        "wdl_acc": 0.9093598602176157,
+        "policy_top1_acc": 0.5844650941148439,
+        "policy_count": 50364,
+        "mae_midgame_25_56e": 4.730068555939252,
+        "mae_endgame_4_24e": 3.0489202664824866
+      }
+    }
+  ],
+  "checkpoints": {
+    "ema_best": "/workspace/othello/runs/tier3_4xh100_6hr/phase2_pretrain_xl/ema_best.pt",
+    "last": "/workspace/othello/runs/tier3_4xh100_6hr/phase2_pretrain_xl/last.pt"
+  }
+}

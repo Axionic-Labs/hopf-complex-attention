@@ -1,0 +1,17 @@
+{
+  "opponent": "Edax-L18",
+  "spec": "edax:18",
+  "status": "completed",
+  "games": 60,
+  "wins": 31,
+  "draws": 13,
+  "losses": 16,
+  "score_rate": 0.625,
+  "avg_disc_diff": 0.7,
+  "elo": 88.74,
+  "elo_ci95": [
+    26.37,
+    157.33
+  ],
+  "elapsed_sec": 775.83
+}

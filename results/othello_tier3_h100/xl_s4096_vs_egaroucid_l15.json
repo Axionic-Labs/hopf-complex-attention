@@ -1,0 +1,17 @@
+{
+  "opponent": "Egaroucid-1s(L15)",
+  "spec": "egaroucid:1s",
+  "status": "completed",
+  "games": 60,
+  "wins": 28,
+  "draws": 10,
+  "losses": 22,
+  "score_rate": 0.55,
+  "avg_disc_diff": -1.633,
+  "elo": 34.86,
+  "elo_ci95": [
+    -22.78,
+    94.49
+  ],
+  "elapsed_sec": 603.05
+}

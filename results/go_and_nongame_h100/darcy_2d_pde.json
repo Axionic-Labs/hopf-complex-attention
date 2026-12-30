@@ -1,0 +1,369 @@
+{
+  "benchmark": "Official Li et al. (ICLR 2021) FNO 2D Darcy Flow (64x64, 1000 train / 200 test)",
+  "epochs": 250,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": {
+    "HermitianCTC-PDE": {
+      "params": 661721,
+      "macs": 724041728,
+      "mean_rel_l2": 0.026906,
+      "std_rel_l2": 0.000244,
+      "mean_rel_l2_pct": 2.6906,
+      "std_rel_l2_pct": 0.0244,
+      "d4_rel_err": 4.157e-05,
+      "bf16_samples_per_sec_b32": 2241.0,
+      "seeds": [
+        {
+          "name": "HermitianCTC-PDE",
+          "seed": 42,
+          "params": 661721,
+          "macs": 724041728,
+          "best_rel_l2": 0.027148,
+          "d4_rel_err": 4.157e-05,
+          "bf16_samples_per_sec_b32": 2241.0,
+          "train_sec": 411.1
+        },
+        {
+          "name": "HermitianCTC-PDE",
+          "seed": 43,
+          "params": 661721,
+          "macs": 724041728,
+          "best_rel_l2": 0.02691,
+          "d4_rel_err": 3.242e-05,
+          "bf16_samples_per_sec_b32": 2212.9,
+          "train_sec": 147.27
+        },
+        {
+          "name": "HermitianCTC-PDE",
+          "seed": 44,
+          "params": 661721,
+          "macs": 724041728,
+          "best_rel_l2": 0.02666,
+          "d4_rel_err": 4e-05,
+          "bf16_samples_per_sec_b32": 2042.7,
+          "train_sec": 146.91
+        }
+      ]
+    },
+    "BrokenLimit-PDE(eta=0)": {
+      "params": 661673,
+      "macs": 664272896,
+      "mean_rel_l2": 0.026918,
+      "std_rel_l2": 0.000421,
+      "mean_rel_l2_pct": 2.6918,
+      "std_rel_l2_pct": 0.0421,
+      "d4_rel_err": 3.438e-05,
+      "bf16_samples_per_sec_b32": 2485.9,
+      "seeds": [
+        {
+          "name": "BrokenLimit-PDE(eta=0)",
+          "seed": 42,
+          "params": 661673,
+          "macs": 664272896,
+          "best_rel_l2": 0.026702,
+          "d4_rel_err": 3.438e-05,
+          "bf16_samples_per_sec_b32": 2485.9,
+          "train_sec": 240.12
+        },
+        {
+          "name": "BrokenLimit-PDE(eta=0)",
+          "seed": 43,
+          "params": 661673,
+          "macs": 664272896,
+          "best_rel_l2": 0.027403,
+          "d4_rel_err": 5.455e-05,
+          "bf16_samples_per_sec_b32": 2571.9,
+          "train_sec": 133.22
+        },
+        {
+          "name": "BrokenLimit-PDE(eta=0)",
+          "seed": 44,
+          "params": 661673,
+          "macs": 664272896,
+          "best_rel_l2": 0.02665,
+          "d4_rel_err": 4.579e-05,
+          "bf16_samples_per_sec_b32": 2511.9,
+          "train_sec": 134.12
+        }
+      ]
+    },
+    "RoPE2D-Transformer(IsoMAC)": {
+      "params": 1480257,
+      "macs": 701104128,
+      "mean_rel_l2": 0.024773,
+      "std_rel_l2": 0.000518,
+      "mean_rel_l2_pct": 2.4773,
+      "std_rel_l2_pct": 0.0518,
+      "d4_rel_err": 0.03307,
+      "bf16_samples_per_sec_b32": 6211.0,
+      "seeds": [
+        {
+          "name": "RoPE2D-Transformer(IsoMAC)",
+          "seed": 42,
+          "params": 1480257,
+          "macs": 701104128,
+          "best_rel_l2": 0.024524,
+          "d4_rel_err": 0.03307,
+          "bf16_samples_per_sec_b32": 6211.0,
+          "train_sec": 258.4
+        },
+        {
+          "name": "RoPE2D-Transformer(IsoMAC)",
+          "seed": 43,
+          "params": 1480257,
+          "macs": 701104128,
+          "best_rel_l2": 0.024426,
+          "d4_rel_err": 0.02934,
+          "bf16_samples_per_sec_b32": 4707.4,
+          "train_sec": 126.67
+        },
+        {
+          "name": "RoPE2D-Transformer(IsoMAC)",
+          "seed": 44,
+          "params": 1480257,
+          "macs": 701104128,
+          "best_rel_l2": 0.025369,
+          "d4_rel_err": 0.02837,
+          "bf16_samples_per_sec_b32": 3462.4,
+          "train_sec": 131.18
+        }
+      ]
+    },
+    "FNO-2D(Li2021)": {
+      "params": 2368033,
+      "macs": 64487424,
+      "mean_rel_l2": 0.023837,
+      "std_rel_l2": 0.000235,
+      "mean_rel_l2_pct": 2.3837,
+      "std_rel_l2_pct": 0.0235,
+      "d4_rel_err": 0.05252,
+      "bf16_samples_per_sec_b32": 15789.1,
+      "seeds": [
+        {
+          "name": "FNO-2D(Li2021)",
+          "seed": 42,
+          "params": 2368033,
+          "macs": 64487424,
+          "best_rel_l2": 0.023611,
+          "d4_rel_err": 0.05252,
+          "bf16_samples_per_sec_b32": 15789.1,
+          "train_sec": 105.11
+        },
+        {
+          "name": "FNO-2D(Li2021)",
+          "seed": 43,
+          "params": 2368033,
+          "macs": 64487424,
+          "best_rel_l2": 0.024081,
+          "d4_rel_err": 0.05622,
+          "bf16_samples_per_sec_b32": 14081.7,
+          "train_sec": 103.69
+        },
+        {
+          "name": "FNO-2D(Li2021)",
+          "seed": 44,
+          "params": 2368033,
+          "macs": 64487424,
+          "best_rel_l2": 0.02382,
+          "d4_rel_err": 0.05004,
+          "bf16_samples_per_sec_b32": 13049.0,
+          "train_sec": 104.37
+        }
+      ]
+    },
+    "IsoFlop-ResNet2D": {
+      "params": 455505,
+      "macs": 1854046208,
+      "mean_rel_l2": 0.028649,
+      "std_rel_l2": 0.000424,
+      "mean_rel_l2_pct": 2.8649,
+      "std_rel_l2_pct": 0.0424,
+      "d4_rel_err": 0.04555,
+      "bf16_samples_per_sec_b32": 8918.2,
+      "seeds": [
+        {
+          "name": "IsoFlop-ResNet2D",
+          "seed": 42,
+          "params": 455505,
+          "macs": 1854046208,
+          "best_rel_l2": 0.028399,
+          "d4_rel_err": 0.04555,
+          "bf16_samples_per_sec_b32": 8918.2,
+          "train_sec": 158.69
+        },
+        {
+          "name": "IsoFlop-ResNet2D",
+          "seed": 43,
+          "params": 455505,
+          "macs": 1854046208,
+          "best_rel_l2": 0.029139,
+          "d4_rel_err": 0.04359,
+          "bf16_samples_per_sec_b32": 8773.9,
+          "train_sec": 86.13
+        },
+        {
+          "name": "IsoFlop-ResNet2D",
+          "seed": 44,
+          "params": 455505,
+          "macs": 1854046208,
+          "best_rel_l2": 0.02841,
+          "d4_rel_err": 0.04009,
+          "bf16_samples_per_sec_b32": 8988.3,
+          "train_sec": 86.52
+        }
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "HermitianCTC_vs_BrokenLimit-PDE(eta=0)": {
+      "mean_a": 0.02691,
+      "mean_b": 0.02692,
+      "diff_a_minus_b": -1e-05,
+      "ci95_low": -0.00021,
+      "ci95_high": 0.00019,
+      "se": 0.000102,
+      "z_stat": -0.118,
+      "p_value_two_sided": 0.9059,
+      "bootstrap_a_beats_b_prob": 0.543,
+      "n": 200
+    },
+    "HermitianCTC_vs_RoPE2D-Transformer(IsoMAC)": {
+      "mean_a": 0.02691,
+      "mean_b": 0.02477,
+      "diff_a_minus_b": 0.00213,
+      "ci95_low": 0.00188,
+      "ci95_high": 0.00239,
+      "se": 0.00013,
+      "z_stat": 16.465,
+      "p_value_two_sided": 6.525e-61,
+      "bootstrap_a_beats_b_prob": 0.0,
+      "n": 200
+    },
+    "HermitianCTC_vs_FNO-2D(Li2021)": {
+      "mean_a": 0.02691,
+      "mean_b": 0.02384,
+      "diff_a_minus_b": 0.00307,
+      "ci95_low": 0.00273,
+      "ci95_high": 0.0034,
+      "se": 0.000171,
+      "z_stat": 17.904,
+      "p_value_two_sided": 1.097e-71,
+      "bootstrap_a_beats_b_prob": 0.0,
+      "n": 200
+    },
+    "HermitianCTC_vs_IsoFlop-ResNet2D": {
+      "mean_a": 0.02691,
+      "mean_b": 0.02865,
+      "diff_a_minus_b": -0.00174,
+      "ci95_low": -0.00229,
+      "ci95_high": -0.00121,
+      "se": 0.000277,
+      "z_stat": -6.291,
+      "p_value_two_sided": 3.158e-10,
+      "bootstrap_a_beats_b_prob": 1.0,
+      "n": 200
+    }
+  },
+  "causal_knockout": {
+    "ctc_spectrum": {
+      "destructive_pair_frac": 0.1283,
+      "destructive_l1_mass_frac": 0.00227,
+      "quadrature_energy_frac": 0.5506
+    },
+    "interventions": {
+      "intact": {
+        "rel_l2": 0.02666,
+        "delta_rel_l2": 0.0
+      },
+      "control_matched_pos_drop": {
+        "rel_l2": 0.026673,
+        "delta_rel_l2": 1.3e-05,
+        "ratio_vs_intact": 1.0,
+        "bootstrap": {
+          "mean_a": 0.02667,
+          "mean_b": 0.02666,
+          "diff_a_minus_b": 1e-05,
+          "ci95_low": -2e-05,
+          "ci95_high": 5e-05,
+          "se": 1.7e-05,
+          "z_stat": 0.783,
+          "p_value_two_sided": 0.4335,
+          "bootstrap_a_beats_b_prob": 0.2237,
+          "n": 200
+        }
+      },
+      "knockout_destructive_re": {
+        "rel_l2": 0.026685,
+        "delta_rel_l2": 2.5e-05,
+        "ratio_vs_intact": 1.001,
+        "bootstrap": {
+          "mean_a": 0.02668,
+          "mean_b": 0.02666,
+          "diff_a_minus_b": 2e-05,
+          "ci95_low": -2e-05,
+          "ci95_high": 7e-05,
+          "se": 2.5e-05,
+          "z_stat": 0.967,
+          "p_value_two_sided": 0.3335,
+          "bootstrap_a_beats_b_prob": 0.1665,
+          "n": 200
+        }
+      },
+      "knockout_quadrature_im": {
+        "rel_l2": 0.128352,
+        "delta_rel_l2": 0.101692,
+        "ratio_vs_intact": 4.814,
+        "bootstrap": {
+          "mean_a": 0.12835,
+          "mean_b": 0.02666,
+          "diff_a_minus_b": 0.10169,
+          "ci95_low": 0.09837,
+          "ci95_high": 0.10508,
+          "se": 0.001742,
+          "z_stat": 58.368,
+          "p_value_two_sided": 0.0,
+          "bootstrap_a_beats_b_prob": 0.0,
+          "n": 200
+        }
+      },
+      "knockout_both_signed_phase": {
+        "rel_l2": 0.127586,
+        "delta_rel_l2": 0.100925,
+        "ratio_vs_intact": 4.786,
+        "bootstrap": {
+          "mean_a": 0.12759,
+          "mean_b": 0.02666,
+          "diff_a_minus_b": 0.10093,
+          "ci95_low": 0.09762,
+          "ci95_high": 0.10429,
+          "se": 0.001734,
+          "z_stat": 58.201,
+          "p_value_two_sided": 0.0,
+          "bootstrap_a_beats_b_prob": 0.0,
+          "n": 200
+        }
+      },
+      "broken_limit_real_softmax": {
+        "rel_l2": 0.121562,
+        "delta_rel_l2": 0.094902,
+        "ratio_vs_intact": 4.56,
+        "bootstrap": {
+          "mean_a": 0.12156,
+          "mean_b": 0.02666,
+          "diff_a_minus_b": 0.0949,
+          "ci95_low": 0.09124,
+          "ci95_high": 0.09876,
+          "se": 0.001925,
+          "z_stat": 49.308,
+          "p_value_two_sided": 0.0,
+          "bootstrap_a_beats_b_prob": 0.0,
+          "n": 200
+        }
+      }
+    }
+  }
+}

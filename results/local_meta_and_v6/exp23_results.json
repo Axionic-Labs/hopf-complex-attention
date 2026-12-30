@@ -1,0 +1,714 @@
+{
+  "device": "cuda",
+  "elapsed_sec": 3293.2,
+  "config": {
+    "complex_dim": 48,
+    "num_layers": 3,
+    "num_heads": 6,
+    "ffn_mult": 2.5,
+    "rel_dim": 10,
+    "meta_dim": 8,
+    "max_latent_steps": 3,
+    "default_halt_threshold": 0.85,
+    "ponder_cost_weight": 0.02,
+    "use_qk_norm": true,
+    "use_meta_conditioning": true,
+    "force_real_softmax": false
+  },
+  "shared_core_param_fraction": 0.5809,
+  "core_params": 126035,
+  "total_params": 216971,
+  "pretrain": {
+    "steps": 200,
+    "sec": 227.4,
+    "loss_start": 3.984,
+    "loss_end": 1.8549
+  },
+  "splits": {
+    "math_train_2_3": 450,
+    "math_val_id_2_3": 100,
+    "math_val_ood_4_6": 100
+  },
+  "models": {
+    "HopfMeta-Scratch": {
+      "train_info": {
+        "train_sec": 519.4,
+        "trainable_params": 216971,
+        "learning_curve": [
+          {
+            "step": 5,
+            "loss": 1.0072,
+            "id_top1": 0.85,
+            "id_ce": 0.8778,
+            "ood_top1": 0.84,
+            "ood_ce": 1.2584
+          },
+          {
+            "step": 10,
+            "loss": 0.3593,
+            "id_top1": 0.83,
+            "id_ce": 0.5481,
+            "ood_top1": 0.71,
+            "ood_ce": 0.8275
+          },
+          {
+            "step": 20,
+            "loss": 0.8643,
+            "id_top1": 0.9,
+            "id_ce": 0.3006,
+            "ood_top1": 0.88,
+            "ood_ce": 0.4446
+          },
+          {
+            "step": 40,
+            "loss": 0.0568,
+            "id_top1": 0.98,
+            "id_ce": 0.1611,
+            "ood_top1": 0.97,
+            "ood_ce": 0.2668
+          },
+          {
+            "step": 80,
+            "loss": 0.4201,
+            "id_top1": 0.98,
+            "id_ce": 0.1728,
+            "ood_top1": 0.98,
+            "ood_ce": 0.266
+          },
+          {
+            "step": 120,
+            "loss": 0.0345,
+            "id_top1": 0.98,
+            "id_ce": 0.1552,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2467
+          }
+        ]
+      },
+      "recur_alpha_learned": [
+        0.014,
+        0.0138
+      ],
+      "id_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1552,
+          "mean_T": 6.0
+        }
+      },
+      "ood_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2467,
+          "mean_T": 6.0
+        }
+      },
+      "act_adaptive_id": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.1552,
+        "mean_T": 1.0
+      },
+      "act_adaptive_ood": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.2467,
+        "mean_T": 1.0
+      },
+      "full_proof_solve_id_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_id_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_ood_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T5": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_MetaSearch16": {
+        "solve_rate": 1.0,
+        "solved_count": 30,
+        "evaluated": 30,
+        "avg_steps_when_solved": 5.13
+      }
+    },
+    "HopfMeta-Transfer-FT": {
+      "train_info": {
+        "train_sec": 334.0,
+        "trainable_params": 216971,
+        "learning_curve": [
+          {
+            "step": 5,
+            "loss": 1.0915,
+            "id_top1": 0.85,
+            "id_ce": 0.9779,
+            "ood_top1": 0.82,
+            "ood_ce": 1.4354
+          },
+          {
+            "step": 10,
+            "loss": 0.4042,
+            "id_top1": 0.84,
+            "id_ce": 0.5845,
+            "ood_top1": 0.71,
+            "ood_ce": 0.9041
+          },
+          {
+            "step": 20,
+            "loss": 0.8178,
+            "id_top1": 0.9,
+            "id_ce": 0.3107,
+            "ood_top1": 0.87,
+            "ood_ce": 0.4748
+          },
+          {
+            "step": 40,
+            "loss": 0.0642,
+            "id_top1": 0.98,
+            "id_ce": 0.1581,
+            "ood_top1": 0.97,
+            "ood_ce": 0.2695
+          },
+          {
+            "step": 80,
+            "loss": 0.4343,
+            "id_top1": 0.98,
+            "id_ce": 0.1704,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2713
+          },
+          {
+            "step": 120,
+            "loss": 0.0338,
+            "id_top1": 0.98,
+            "id_ce": 0.1527,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2494
+          }
+        ]
+      },
+      "recur_alpha_learned": [
+        0.0098,
+        0.0138
+      ],
+      "id_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1527,
+          "mean_T": 6.0
+        }
+      },
+      "ood_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2494,
+          "mean_T": 6.0
+        }
+      },
+      "act_adaptive_id": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.1527,
+        "mean_T": 1.0
+      },
+      "act_adaptive_ood": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.2494,
+        "mean_T": 1.0
+      },
+      "full_proof_solve_id_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_id_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_ood_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T5": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_MetaSearch16": {
+        "solve_rate": 1.0,
+        "solved_count": 30,
+        "evaluated": 30,
+        "avg_steps_when_solved": 5.13
+      }
+    },
+    "HopfMeta-Transfer-Frozen": {
+      "train_info": {
+        "train_sec": 247.3,
+        "trainable_params": 90936,
+        "learning_curve": [
+          {
+            "step": 5,
+            "loss": 1.0717,
+            "id_top1": 0.84,
+            "id_ce": 0.9216,
+            "ood_top1": 0.79,
+            "ood_ce": 1.407
+          },
+          {
+            "step": 10,
+            "loss": 0.2574,
+            "id_top1": 0.83,
+            "id_ce": 0.4559,
+            "ood_top1": 0.71,
+            "ood_ce": 0.7727
+          },
+          {
+            "step": 20,
+            "loss": 0.9041,
+            "id_top1": 0.9,
+            "id_ce": 0.2878,
+            "ood_top1": 0.87,
+            "ood_ce": 0.4172
+          },
+          {
+            "step": 40,
+            "loss": 0.0567,
+            "id_top1": 0.98,
+            "id_ce": 0.1716,
+            "ood_top1": 0.97,
+            "ood_ce": 0.2987
+          },
+          {
+            "step": 80,
+            "loss": 0.4813,
+            "id_top1": 0.98,
+            "id_ce": 0.1858,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2885
+          },
+          {
+            "step": 120,
+            "loss": 0.0279,
+            "id_top1": 0.98,
+            "id_ce": 0.1561,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2516
+          }
+        ]
+      },
+      "recur_alpha_learned": [
+        0.0019,
+        0.0072
+      ],
+      "id_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1561,
+          "mean_T": 6.0
+        }
+      },
+      "ood_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2516,
+          "mean_T": 6.0
+        }
+      },
+      "act_adaptive_id": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.1561,
+        "mean_T": 1.0
+      },
+      "act_adaptive_ood": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.2516,
+        "mean_T": 1.0
+      },
+      "full_proof_solve_id_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_id_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_ood_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T5": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_MetaSearch16": {
+        "solve_rate": 1.0,
+        "solved_count": 30,
+        "evaluated": 30,
+        "avg_steps_when_solved": 5.13
+      }
+    },
+    "BrokenLimit-Real-Scratch": {
+      "train_info": {
+        "train_sec": 525.5,
+        "trainable_params": 216971,
+        "learning_curve": [
+          {
+            "step": 5,
+            "loss": 1.0209,
+            "id_top1": 0.87,
+            "id_ce": 0.8747,
+            "ood_top1": 0.84,
+            "ood_ce": 1.2453
+          },
+          {
+            "step": 10,
+            "loss": 0.3681,
+            "id_top1": 0.83,
+            "id_ce": 0.5502,
+            "ood_top1": 0.72,
+            "ood_ce": 0.8436
+          },
+          {
+            "step": 20,
+            "loss": 0.8483,
+            "id_top1": 0.9,
+            "id_ce": 0.2955,
+            "ood_top1": 0.88,
+            "ood_ce": 0.4472
+          },
+          {
+            "step": 40,
+            "loss": 0.0561,
+            "id_top1": 0.98,
+            "id_ce": 0.1623,
+            "ood_top1": 0.97,
+            "ood_ce": 0.2633
+          },
+          {
+            "step": 80,
+            "loss": 0.429,
+            "id_top1": 0.98,
+            "id_ce": 0.1759,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2649
+          },
+          {
+            "step": 120,
+            "loss": 0.0342,
+            "id_top1": 0.98,
+            "id_ce": 0.1591,
+            "ood_top1": 0.98,
+            "ood_ce": 0.2468
+          }
+        ]
+      },
+      "recur_alpha_learned": [
+        0.0103,
+        0.0084
+      ],
+      "id_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.1591,
+          "mean_T": 6.0
+        }
+      },
+      "ood_t_sweep": {
+        "T=1": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 1.0
+        },
+        "T=2": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 2.0
+        },
+        "T=3": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 3.0
+        },
+        "T=4": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 4.0
+        },
+        "T=5": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 5.0
+        },
+        "T=6": {
+          "top1_acc": 0.98,
+          "policy_ce": 0.2468,
+          "mean_T": 6.0
+        }
+      },
+      "act_adaptive_id": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.1591,
+        "mean_T": 1.0
+      },
+      "act_adaptive_ood": {
+        "top1_acc": 0.98,
+        "policy_ce": 0.2468,
+        "mean_T": 1.0
+      },
+      "full_proof_solve_id_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_id_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 2.62
+      },
+      "full_proof_solve_ood_T1": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T3": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_T5": {
+        "solve_rate": 1.0,
+        "solved_count": 60,
+        "evaluated": 60,
+        "avg_steps_when_solved": 5.12
+      },
+      "full_proof_solve_ood_MetaSearch16": {
+        "solve_rate": 1.0,
+        "solved_count": 30,
+        "evaluated": 30,
+        "avg_steps_when_solved": 5.13
+      }
+    }
+  }
+}

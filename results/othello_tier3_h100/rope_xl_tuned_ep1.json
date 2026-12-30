@@ -1,0 +1,34 @@
+{
+  "config": {
+    "embed_dim": 224,
+    "num_layers": 10,
+    "num_heads": 8,
+    "mlp_hidden": 480,
+    "num_phase_leaves": 30,
+    "phase_head_hidden": 96,
+    "in_channels": 15,
+    "global_dim": 6,
+    "rope_theta": 100.0,
+    "use_stability_bc": true,
+    "use_betti_parity": true
+  },
+  "params": 5386840,
+  "total_macs": 353698528,
+  "epochs": 1,
+  "train_positions": 26953222,
+  "train_sec": 448.1,
+  "eval": {
+    "val_l17_59k": {
+      "mae_overall": 3.3773,
+      "mae_end4_24": 3.5186,
+      "wdl_acc_pct": 91.919,
+      "policy_top1_pct": null
+    },
+    "val_l11_50k": {
+      "mae_overall": 4.3398,
+      "mae_end4_24": 3.6683,
+      "wdl_acc_pct": 90.448,
+      "policy_top1_pct": 52.309
+    }
+  }
+}

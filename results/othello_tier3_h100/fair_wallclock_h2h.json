@@ -1,0 +1,129 @@
+{
+  "parity_opt_rope": {
+    "disc_max_err": 0.12499809265136719,
+    "pol_max_err": 0.13671875
+  },
+  "h100_fair_throughput": {
+    "32": {
+      "hopf_triton_cg": {
+        "boards_per_sec": 64736.9,
+        "ms": 0.4943
+      },
+      "rope_opt_cg": {
+        "boards_per_sec": 67700.3,
+        "ms": 0.4727
+      },
+      "rope_opt_compile": {
+        "boards_per_sec": 139645.9,
+        "ms": 0.2292
+      },
+      "resnet_bf16_cg": {
+        "boards_per_sec": 36057.8,
+        "ms": 0.8875
+      },
+      "resnet_bf16_compile": {
+        "boards_per_sec": 61409.0,
+        "ms": 0.5211
+      }
+    },
+    "128": {
+      "hopf_triton_cg": {
+        "boards_per_sec": 149925.6,
+        "ms": 0.8538
+      },
+      "rope_opt_cg": {
+        "boards_per_sec": 172459.1,
+        "ms": 0.7422
+      },
+      "rope_opt_compile": {
+        "boards_per_sec": 300582.9,
+        "ms": 0.4258
+      },
+      "resnet_bf16_cg": {
+        "boards_per_sec": 114581.7,
+        "ms": 1.1171
+      },
+      "resnet_bf16_compile": {
+        "boards_per_sec": 167735.9,
+        "ms": 0.7631
+      }
+    },
+    "512": {
+      "hopf_triton_cg": {
+        "boards_per_sec": 226694.1,
+        "ms": 2.2586
+      },
+      "rope_opt_cg": {
+        "boards_per_sec": 260095.8,
+        "ms": 1.9685
+      },
+      "rope_opt_compile": {
+        "boards_per_sec": 441256.0,
+        "ms": 1.1603
+      },
+      "resnet_bf16_cg": {
+        "boards_per_sec": 241621.5,
+        "ms": 2.119
+      },
+      "resnet_bf16_compile": {
+        "boards_per_sec": 363219.6,
+        "ms": 1.4096
+      }
+    },
+    "1024": {
+      "hopf_triton_cg": {
+        "boards_per_sec": 223666.8,
+        "ms": 4.5782
+      },
+      "rope_opt_cg": {
+        "boards_per_sec": 269120.3,
+        "ms": 3.805
+      },
+      "rope_opt_compile": {
+        "boards_per_sec": 457362.2,
+        "ms": 2.2389
+      },
+      "resnet_bf16_cg": {
+        "boards_per_sec": 306009.7,
+        "ms": 3.3463
+      },
+      "resnet_bf16_compile": {
+        "boards_per_sec": 470787.7,
+        "ms": 2.1751
+      }
+    }
+  },
+  "strict_15ms_hard_clock_200g": {
+    "w_d_l": [
+      99,
+      16,
+      85
+    ],
+    "score_a": 0.535,
+    "elo_diff": 24.36,
+    "elo_ci95": [
+      -7.42,
+      56.56
+    ],
+    "avg_disc_diff": 1.68,
+    "hopf_elapsed_sec": 117.28,
+    "rope_elapsed_sec": 124.6,
+    "time_ratio": 0.9413,
+    "hopf_avg_sims": 490.9,
+    "rope_avg_sims": 508.9
+  },
+  "equal_512_pure_neural_e0_200g": {
+    "w_d_l": [
+      93,
+      24,
+      83
+    ],
+    "score_a": 0.525,
+    "elo_diff": 17.39,
+    "elo_ci95": [
+      -16.69,
+      51.8
+    ],
+    "avg_disc_diff": 1.96
+  }
+}

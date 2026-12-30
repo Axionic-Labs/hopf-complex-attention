@@ -1,0 +1,59 @@
+{
+  "opponent": "Egaroucid-L21(t=8)",
+  "spec": "egaroucid:21",
+  "control_mode": "fixed_level",
+  "status": "completed",
+  "games": 40,
+  "wins": 13,
+  "draws": 5,
+  "losses": 22,
+  "score_rate": 0.3875,
+  "avg_disc_diff": -3.05,
+  "elo_diff": -79.53,
+  "elo_ci95_analytical": [
+    -155.28,
+    -10.64
+  ],
+  "elo_ci95_bootstrap": [
+    -157.66,
+    -17.39
+  ],
+  "bot_elapsed_sec": 239.518,
+  "bot_ms_per_move": 230.972,
+  "opp_elapsed_sec": 89.616,
+  "opp_ms_per_move": 86.003,
+  "clock_ratio": 2.6856,
+  "pair_outcomes": {
+    "WW": 0,
+    "WD": 1,
+    "WL_DD": 13,
+    "LD": 2,
+    "LL": 4
+  },
+  "tag": "A_P2_SVoI_b3.5",
+  "svoi_stats": {
+    "positions_searched": 1037,
+    "forced_moves": 30,
+    "book_hits": 0,
+    "exact_hits": 407,
+    "wdl_hits": 0,
+    "wdl_fallbacks": 0,
+    "neural_searches": 600,
+    "simulations_total": 738508800,
+    "tt_lookups": 1995759,
+    "tt_hits": 230549,
+    "tt_hit_rate": 0.1155,
+    "voi_early_stops": 0,
+    "fast_exit_evals": 0,
+    "deep_delib_evals": 0,
+    "fast_evals": 0,
+    "heavy_escalations": 0,
+    "escalation_rate": 0.0,
+    "saved_time_ms": 0.0,
+    "time_bank_ms": 0.0,
+    "mean_surprise": 0.3166,
+    "avg_ms_per_move": 230.943,
+    "total_elapsed_sec": 239.4881
+  },
+  "wall_sec": 329.4
+}
