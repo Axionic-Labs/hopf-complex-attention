@@ -1,0 +1,37 @@
+{
+  "opponent": "Edax-L21(t=8)",
+  "spec": "edax:21",
+  "control_mode": "fixed_level",
+  "status": "completed",
+  "games": 40,
+  "wins": 15,
+  "draws": 5,
+  "losses": 20,
+  "score_rate": 0.4375,
+  "avg_disc_diff": -3.25,
+  "elo_diff": -43.66,
+  "elo_ci95_analytical": [
+    -100.7,
+    11.11
+  ],
+  "elo_ci95_bootstrap": [
+    -107.54,
+    8.69
+  ],
+  "bot_elapsed_sec": 221.606,
+  "bot_ms_per_move": 214.734,
+  "opp_elapsed_sec": 172.569,
+  "opp_ms_per_move": 164.666,
+  "clock_ratio": 1.3041,
+  "pair_outcomes": {
+    "WW": 0,
+    "WD": 1,
+    "WL_DD": 15,
+    "LD": 2,
+    "LL": 2
+  },
+  "p_value_two_sided": 0.393769,
+  "bot_ms_le_opp_ms": false,
+  "num_shards": 4,
+  "fast_frontier_used": false
+}

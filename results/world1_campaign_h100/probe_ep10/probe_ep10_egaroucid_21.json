@@ -1,0 +1,37 @@
+{
+  "opponent": "Egaroucid-L21(t=8)",
+  "spec": "egaroucid:21",
+  "control_mode": "fixed_level",
+  "status": "completed",
+  "games": 40,
+  "wins": 13,
+  "draws": 4,
+  "losses": 23,
+  "score_rate": 0.375,
+  "avg_disc_diff": -4.85,
+  "elo_diff": -88.74,
+  "elo_ci95_analytical": [
+    -176.83,
+    -10.73
+  ],
+  "elo_ci95_bootstrap": [
+    -168.4,
+    -8.69
+  ],
+  "bot_elapsed_sec": 235.955,
+  "bot_ms_per_move": 229.083,
+  "opp_elapsed_sec": 107.109,
+  "opp_ms_per_move": 102.107,
+  "clock_ratio": 2.2436,
+  "pair_outcomes": {
+    "WW": 1,
+    "WD": 0,
+    "WL_DD": 11,
+    "LD": 4,
+    "LL": 4
+  },
+  "p_value_two_sided": 0.084035,
+  "bot_ms_le_opp_ms": false,
+  "num_shards": 4,
+  "fast_frontier_used": false
+}

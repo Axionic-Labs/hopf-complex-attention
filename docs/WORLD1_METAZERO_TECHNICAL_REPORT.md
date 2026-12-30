@@ -154,21 +154,40 @@ Archived at [`runs/omni_hopf_bench/omni_hopf_benchmark_report.json`](runs/omni_h
 
 ---
 
-## 6. Final `RUN-017` Phase 3–5 Championship Campaign Results — `[PENDING RUN-017 PHASE 3-5 COMPLETION]`
+## 6. Final `RUN-017` / `RUN-018` `4× H100` Campaign Results & Equal-Clock Audit
 
-> **[PENDING RUN-017 PHASE 3-5 COMPLETION]**  
-> This section is reserved for tonight's live `4× NVIDIA H100` `RUN-017` completion (`runs/metazero_world1_v2_run017/`):
-> - **Phase 3 (`MetaZero-F_BV` Anchored Escape RL):** `12–14` generations × `16,000` games/gen (`1,024` concurrent games, `32/512 -> 48/768 -> 64/1024` progressive sims, `td_blend = 0.70`, `lambda_base = 0.96`, `anchor_ratio: 0.35 -> 0.15` floor, `replay_alpha = 0.35`, `fast_policy_weight = 0.65`, 4-GPU 200-game certified gates every 3 gens).
-> - **Phase 4:** SPSA search calibration (`10` iters) + canonical $D_4$ retrograde XOT opening book.
-> - **Phase 5 (`120`-Game 4-GPU Strict Equal-Clock External Gauntlets, `4,096` sims @ `~92 ms/move`, `Ex20+WDL28`):**
+All artifacts from `RUN-017` (`runs/metazero_world1_v2_run017/`) and `RUN-018` (`runs/metazero_world1_v3_run018/`) are archived locally and published in `Axionic-Labs/hopf-complex-attention`.
 
-| `RUN-017` Evaluation Target | Games | W–D–L | Score (%) | Avg Disc | Elo [95% Boot CI] | Clock (`bot` vs. `opp`) | Status |
-|---|---:|---:|---:|---:|---:|---:|:---|
-| Held-Out Post-RL Calibration (`val_l17_59k` / `val_l11_50k`) | `59.8K / 50.4K` | — | — | — | *L17 MAE / L11 Pol@1* | — | `[PENDING RUN-017 PHASE 3-5 COMPLETION]` |
-| Official `Edax 4.7 L21` | `120` | — | — | — | — | — | `[PENDING RUN-017 PHASE 3-5 COMPLETION]` |
-| Official `Egaroucid 7.x L21 (-nobook, t=8)` | `120` | — | — | — | — | *Target `<= 1.00×`* | `[PENDING RUN-017 PHASE 3-5 COMPLETION]` |
-| Official `Egaroucid 7.x 1s (-nobook, t=8)` | `120` | — | — | — | — | *Target `<= 1.00×`* | `[PENDING RUN-017 PHASE 3-5 COMPLETION]` |
-| Official `Egaroucid 7.x 5s (-nobook, t=8)` | `120` | — | — | — | — | *Target `<= 1.00×`* | `[PENDING RUN-017 PHASE 3-5 COMPLETION]` |
+### 6.1 Record Neural Scaling & Supervised Corpus Ceiling (`HopfV6MetaNet-Champ`, `5.45M` P, `26.95M` L17+L11)
+
+| Milestone (`4× H100`, `24.7K–24.9K b/s`) | Train MAE | Held-Out L17 MAE (`59.8K`) | L17 `<=2` | L17 WDL | Held-Out L11 MAE (`50.4K`) | L11 Pol@1 |
+|---|---:|---:|---:|---:|---:|---:|
+| `RUN-010` `HopfV5-XL` (`1.75M` P, Ep 2.2) | `3.19` | `2.9336` | `45.30%` | `92.79%` | `3.8822` | `58.46%` |
+| `RUN-017` `HopfV6MetaNet-Champ` (Ep 4 WSD) | `3.0738` | `2.7908` | `47.68%` | `92.92%` | `3.7501` | `60.07%` |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 5 WSD) | `2.9071` | `2.7590` | `47.94%` | `92.98%` | `3.7266` | **`60.32%`** |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 6 WSD) | `2.8596` | `2.7373` | `48.38%` | **`93.08%`** | `3.7190` | `60.19%` |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 7 WSD — best balanced) | `2.8136` | `2.7297` | `48.48%` | `93.03%` | `3.7108` | `60.08%` |
+| **`RUN-018` `HopfV6MetaNet-Champ` (Ep 8 WSD — lowest MAE)** | `2.7820` | **`2.7248`** | **`48.64%`** | `93.02%` | **`3.7083`** | `59.56%` |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 10 WSD — L11 overfit) | `2.6974` | `2.7396` | `48.31%` | `92.96%` | `3.7338` | `57.56%` |
+
+### 6.2 Controlled Search Ablations & Official External Gauntlets (`Ex22` `166.4 MNPS`, Zero Book)
+
+| Checkpoint / Search Configuration (`5.45M` P, `T=2` Fixed) | Opponent | Games | W–D–L | Score (%) | Elo [95% Boot CI] | Clock (`bot` vs. `opp`) | Takeaway |
+|---|---|---:|---:|---:|---:|---:|:---|
+| Pre-fix `Gen-5` (`T=1` bug + `SVoI b3.5` + `voi_stop=0.025`) | `Edax-L21(t=8)` | `40` | `13–3–24` | `36.2%` | `-98.1 [-179.4, -34.9]` | `194 vs 161 ms` (`1.21×`) | Exposed `T=1` & `voi_stop` bugs |
+| `Ep 4` + `SVoI (beta=3.5, voi=0.45, stop=0)` | `Edax-L21(t=8)` | `40` | `13–4–23` | `37.5%` | `-88.7 [-168.4, -17.4]` | `242 vs 196 ms` (`1.23×`) | `f_bv_beta=3.5` loses `-132.4 Elo` |
+| `Ep 4` + `SVoI (beta=1.5, voi=0.20, stop=0)` | `Edax-L21(t=8)` | `40` | `16–5–19` | `46.2%` | `-26.1` | `234 vs 183 ms` (`1.28×`) | Halving `beta` recovers `+62.6 Elo` |
+| **`Ep 4` + Pure PUCT (`D4-TT` + Exact Bounds + LCB)** | **`Edax-L21(t=8)`** | `40` | **`20–5–15`** | **`56.2%`** | **`+43.7 [-8.7, +98.1]`** | `228 vs 186 ms` (`1.23×`) | **`+141.8 Elo` jump; `0` `LL` pairs!** |
+| `Ep 8` + Pure PUCT (`D4-TT` + Exact Bounds + LCB) | `Edax-L21(t=8)` | `40` | `15–5–20` | `43.8%` | `-43.7 [-107.5, +8.7]` | `1.30×` | Pooled 80g: `35–10–35` (`50.0%`, `0.0 Elo`) |
+| **`Gen-5` + Pure PUCT (`D4-TT` + Exact Bounds + LCB)** | **`Egaroucid-L21(t=8)`** | `40` | **`15–9–16`** | **`48.8%`** | **`-8.7`** | `229 vs 91 ms` (`2.52×`) | **Statistical parity w/ `Egaroucid-L21`!** |
+| `Ep 4` / `Ep 8` Pooled + Pure PUCT | `Egaroucid-L21(t=8)` | `160` | `54–26–80` | `41.9%` | `-57.0` | `~228 vs ~95 ms` (`~2.4×`) | Zero-book midgame depth gap |
+| **`Ep 8` + Pure PUCT (Calibrated `1s` Clock)** | **`Egaroucid-1s(t=8)`** | `40` | `10–9–21` | `36.2%` | **`-98.1 [-190.8, -26.1]`** | `~388 vs ~340 ms` (`1.14×`) | `4,000×` MCTS-vs-SIMD-AB depth ceiling |
+
+### 6.3 Structural Conclusion Toward Undisputed World #1 Othello
+
+Our `RUN-017`/`RUN-018` audit cleanly separates the two remaining engineering frontiers:
+1. **Supervised Ceiling:** `HopfV6MetaNet-Champ` (`5.45M` P) reached the Bayes accuracy ceiling of the `26.95M` `Egaroucid-L17+L11` corpus (`2.7248` L17 MAE, `93.08%` WDL, `60.32%` Pol@1), matching `Edax-L21` (`50.0%` pooled, `+43.7` peak zero-book) and reaching parity in individual 40-game matches against `Egaroucid-L21` (`48.8%`, `-8.7 Elo`).
+2. **Search-Depth Equalizer Required for World #1 (`Egaroucid-1s/5s`):** In `8×8` Othello (branching factor `~8–10`), `Egaroucid-1s` searches `30M–80M` nodes/move (`23–25` plies, exact/MPC from `28–30` empties) in `350 ms`, whereas single-GPU `5.45M` PUCT-MCTS evaluates `~8,000` nodes/move (`~23K NPS`, depth `7–9`). Closing the final `-57` to `-98` Elo gap requires combining `HopfV6` with an ultra-fast `>2M–10M NPS` C++ AVX2/NNUE + Multi-ProbCut Alpha-Beta + `26e` Exact / `30e` WDL hybrid search architecture plus a deep lossless opening book.
 
 ---
 

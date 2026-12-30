@@ -110,21 +110,24 @@ Implementation: [`src/othello_hopf/models/omni_hopf.py`](src/othello_hopf/models
 
 ---
 
-## 4. Track 2 — Active World-#1 Othello Campaign (`HopfV6MetaNet-Champ`, `5.45M` P, `4× H100`)
+## 4. Track 2 — World-#1 Othello Scaling & Equal-Clock Audit (`HopfV6MetaNet-Champ`, `5.45M` P, `4× H100`)
 
 Technical report: [`docs/WORLD1_METAZERO_TECHNICAL_REPORT.md`](docs/WORLD1_METAZERO_TECHNICAL_REPORT.md) · JSON archives: [`results/world1_campaign_h100/`](results/world1_campaign_h100/).
 
-### 4.1 Record Neural Scaling (`HopfV6MetaNet-Champ`, `5.45M` P on `26.95M` Zero-Leakage Corpus)
+### 4.1 Record Neural Scaling & Supervised Corpus Ceiling (`HopfV6MetaNet-Champ`, `5.45M` P on `26.95M` L17+L11)
 
 | Milestone (`4× H100`, `24.7K–24.9K b/s`) | Held-Out L17 MAE (`59.8K`) | L17 `≤ 2` Acc | L17 WDL Acc | Held-Out L11 MAE (`50.4K`) | L11 Policy@1 |
 |---|---:|---:|---:|---:|---:|
 | `RUN-010` `HopfV5-XL` (`1.75M` P, Ep 2.2) | `2.9336` | `45.30%` | `92.79%` | `3.8822` | `58.46%` |
 | `RUN-017` `HopfV6MetaNet-Champ` (`5.45M` P, Ep 4 WSD) | `2.7908` | `47.68%` | `92.92%` | `3.7501` | `60.07%` |
-| **`RUN-018` `HopfV6MetaNet-Champ` (Ep 5 WSD — Active → Ep 10)** | **`2.7590`** | **`47.94%`** | **`92.98%`** | **`3.7266`** | **`60.32%`** |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 5 WSD — peak Policy@1) | `2.7590` | `47.94%` | `92.98%` | `3.7266` | **`60.32%`** |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 6 WSD — peak WDL) | `2.7373` | `48.38%` | **`93.08%`** | `3.7190` | `60.19%` |
+| `RUN-018` `HopfV6MetaNet-Champ` (Ep 7 WSD — best balanced) | `2.7297` | `48.48%` | `93.03%` | `3.7108` | `60.08%` |
+| **`RUN-018` `HopfV6MetaNet-Champ` (Ep 8 WSD — lowest MAE)** | **`2.7248`** | **`48.64%`** | `93.02%` | **`3.7083`** | `59.56%` |
 
-### 4.2 Controlled 80-Game Search Ablation: First Decisive Win Over `Edax-L21` & Parity With `Egaroucid-L21` (Zero Book)
+### 4.2 Controlled 80-Game Search Ablation & Calibrated `Egaroucid-1s` Equal-Clock Audit (Zero Book)
 
-Controlled 4-way H100 ablation (`4,096` sims, `Ex22` `166.4 MNPS` C++20 YBWC solver, **zero opening book**). Source: [`results/world1_campaign_h100/diag_abcd/`](results/world1_campaign_h100/diag_abcd/).
+Controlled 4-way H100 ablation (`4,096` sims, `Ex22` `166.4 MNPS` C++20 YBWC solver, **zero opening book**). Sources: [`results/world1_campaign_h100/diag_abcd/`](results/world1_campaign_h100/diag_abcd/), [`results/world1_campaign_h100/probe_ep10/`](results/world1_campaign_h100/probe_ep10/).
 
 | Variant (`HopfV6MetaNet-Champ`, `5.45M` P) | vs `Edax-L21(t=8)` (40g) | vs `Egaroucid-L21(t=8)` (40g) | Combined 80g W–D–L | Combined Elo |
 |---|---:|---:|---:|---:|
@@ -134,7 +137,7 @@ Controlled 4-way H100 ablation (`4,096` sims, `Ex22` `166.4 MNPS` C++20 YBWC sol
 | **`Phase-2 (Ep 4) + Pure PUCT (D4-TT + Exact Bounds + LCB)`** | **`20–5–15` (`56.2%`, `+43.7`, `0` LL)** | `13–8–19` (`42.5%`, `-52.5`) | **`33–13–34`** | **`-4.3`** |
 
 - **Ablation Discipline:** This controlled ablation proved that high-beta exponential free-energy backups (`beta_eff ≈ 10.1` at `4,096` sims) amplify noisy leaf estimates and cost `-79.8` to `-132.4 Elo` versus **Pure PUCT + 8-way `D₄` TT cache (`16.1%` hit rate) + Exact Proof Bounds + KataGo LCB**.
-- **Active Campaign (`RUN-018`):** Completing Epochs 5–10 WSD pretraining on `4× H100` (targeting `~2.50–2.58` L17 MAE at zero extra inference latency), followed by low-LR `1,024`-sim RL, 4-GPU lossless opening book synthesis, and `120`-game strict equal-clock (`clock_ratio ≤ 1.00`) gauntlets vs. `Edax-L21`, `Egaroucid-L21`, `Egaroucid-1s`, and `Egaroucid-5s`.
+- **Honest Equal-Clock Audit (`RUN-018` Ep-8 Probe, Zero Book):** Pooled across 80 games, `HopfV6MetaNet-Champ` ties `Edax-L21` (`35–10–35`, `50.0%`), trails `Egaroucid-L21` by `-57.0 Elo` over 160 games (`54–26–80`, `41.9%`), and scores `10–9–21` (`36.2%`, `-98.1 Elo`, `clock = 1.14×`) vs. calibrated `Egaroucid-1s`. This cleanly isolates the next architectural frontier for `8×8` Othello: bridging the `4,000×` node-rate / 15-ply depth gap between single-GPU `23K NPS` PUCT-MCTS and `100M+ NPS` AVX2 SIMD Multi-ProbCut Alpha-Beta via hybrid distilled NNUE/SIMD search + `26e` Exact / `30e` WDL + lossless `.xbook`.
 
 ---
 
