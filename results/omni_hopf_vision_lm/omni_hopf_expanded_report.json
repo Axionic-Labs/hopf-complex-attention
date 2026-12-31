@@ -1,0 +1,288 @@
+{
+  "benchmark_suite": "Division5_OmniHopf_Expanded_v1",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "seed": 42,
+  "total_wall_sec": 2474.94,
+  "benchmark1_algorithmic": {
+    "task_1a_dyck2": {
+      "budget": {
+        "omni_params": 446819,
+        "omni_macs": 35643136,
+        "gpt_params": 458304,
+        "gpt_macs": 36106240,
+        "param_rel_diff": 0.0257,
+        "mac_rel_diff": 0.013,
+        "gpt_arch": "StandardGPTBaseline(L=12, D=64, H=4, M=112)"
+      },
+      "models": {
+        "OmniHopfLM": {
+          "params": 446819,
+          "macs_seq": 35643136,
+          "metrics": {
+            "id_all_acc_pct": 100.0,
+            "id_long_half_acc_pct": 100.0,
+            "ood_2x_acc_pct": 99.96
+          },
+          "causal_knockouts": {
+            "ctc_knockout_eta0_lam0": {
+              "id_long_half_acc_pct": 99.95,
+              "ood_2x_acc_pct": 99.26
+            },
+            "scan_knockout": {
+              "id_long_half_acc_pct": 11.88,
+              "ood_2x_acc_pct": 12.23
+            },
+            "both_knockout": {
+              "id_long_half_acc_pct": 12.81
+            }
+          },
+          "train_sec": 44.2,
+          "peak_vram_gb": 0.53
+        },
+        "StandardGPTBaseline": {
+          "params": 458304,
+          "macs_seq": 36106240,
+          "metrics": {
+            "id_all_acc_pct": 99.42,
+            "id_long_half_acc_pct": 99.98,
+            "ood_2x_acc_pct": 24.7
+          },
+          "causal_knockouts": null,
+          "train_sec": 142.4,
+          "peak_vram_gb": 0.37
+        }
+      }
+    },
+    "task_1b_s5_word": {
+      "budget": {
+        "omni_params": 457571,
+        "omni_macs": 36324352,
+        "gpt_params": 459504,
+        "gpt_macs": 36637696,
+        "param_rel_diff": 0.00422,
+        "mac_rel_diff": 0.00863,
+        "gpt_arch": "StandardGPTBaseline(L=17, D=48, H=4, M=120)"
+      },
+      "models": {
+        "OmniHopfLM": {
+          "params": 457571,
+          "macs_seq": 36324352,
+          "metrics": {
+            "id_all_acc_pct": 2.79,
+            "id_long_half_acc_pct": 0.71,
+            "ood_2x_acc_pct": 0.9,
+            "s5_sign_id_long_pct": 49.5,
+            "s5_sign_ood_2x_pct": 49.97
+          },
+          "causal_knockouts": {
+            "ctc_knockout_eta0_lam0": {
+              "id_long_half_acc_pct": 0.8,
+              "ood_2x_acc_pct": 0.85
+            },
+            "scan_knockout": {
+              "id_long_half_acc_pct": 0.71,
+              "ood_2x_acc_pct": 0.84
+            },
+            "both_knockout": {
+              "id_long_half_acc_pct": 0.85
+            }
+          },
+          "train_sec": 169.3,
+          "peak_vram_gb": 0.56
+        },
+        "StandardGPTBaseline": {
+          "params": 459504,
+          "macs_seq": 36637696,
+          "metrics": {
+            "id_all_acc_pct": 2.32,
+            "id_long_half_acc_pct": 0.73,
+            "ood_2x_acc_pct": 0.89,
+            "s5_sign_id_long_pct": 50.39,
+            "s5_sign_ood_2x_pct": 50.01
+          },
+          "causal_knockouts": null,
+          "train_sec": 374.1,
+          "peak_vram_gb": 0.63
+        }
+      }
+    }
+  },
+  "benchmark2_real_text_lm_t256": {
+    "corpus": {
+      "vocab_size": 256,
+      "num_train_files": 79,
+      "num_val_files": 14,
+      "train_bytes": 2229883,
+      "val_bytes": 357167
+    },
+    "seq_len": 256,
+    "steps": 1800,
+    "batch_size": 32,
+    "val_chunks": 256,
+    "budget": {
+      "omni_params": 1260387,
+      "omni_macs": 500092928,
+      "gpt_params": 1255776,
+      "gpt_macs": 501002240,
+      "param_rel_diff": -0.00366,
+      "mac_rel_diff": 0.00182,
+      "gpt_arch": "StandardGPTBaseline(L=14, D=96, H=4, M=176)"
+    },
+    "models": {
+      "OmniHopfLM": {
+        "params": 1260387,
+        "macs_seq": 500092928,
+        "val_ce_nats": 1.3027,
+        "val_bpc": 1.8794,
+        "val_ppl": 3.68,
+        "full_latency_ms_b32": 92.66,
+        "causal_knockouts": {
+          "ctc_knockout_eta0_lam0": {
+            "val_bpc": 3.3358,
+            "val_ppl": 10.1,
+            "delta_bpc": 1.4564
+          },
+          "scan_knockout": {
+            "val_bpc": 3.9499,
+            "val_ppl": 15.45,
+            "delta_bpc": 2.0705
+          },
+          "both_knockout": {
+            "val_bpc": 5.0477,
+            "val_ppl": 33.08,
+            "delta_bpc": 3.1683
+          }
+        },
+        "adaptive_exit_sweep": [
+          {
+            "exit_entropy_threshold": 0.15,
+            "early_exit_pct": 29.8,
+            "val_bpc": 1.9149,
+            "val_ppl": 3.77,
+            "latency_ms_b32": 111.35,
+            "speedup_vs_full": 0.83
+          },
+          {
+            "exit_entropy_threshold": 0.25,
+            "early_exit_pct": 46.7,
+            "val_bpc": 1.9861,
+            "val_ppl": 3.96,
+            "latency_ms_b32": 110.34,
+            "speedup_vs_full": 0.84
+          },
+          {
+            "exit_entropy_threshold": 0.35,
+            "early_exit_pct": 65.2,
+            "val_bpc": 2.0959,
+            "val_ppl": 4.28,
+            "latency_ms_b32": 110.78,
+            "speedup_vs_full": 0.84
+          },
+          {
+            "exit_entropy_threshold": 1.01,
+            "early_exit_pct": 100.0,
+            "val_bpc": 2.3264,
+            "val_ppl": 5.02,
+            "latency_ms_b32": 65.63,
+            "speedup_vs_full": 1.41
+          }
+        ],
+        "train_sec": 465.7,
+        "peak_vram_gb": 1.52
+      },
+      "StandardGPTBaseline": {
+        "params": 1255776,
+        "macs_seq": 501002240,
+        "val_ce_nats": 1.3256,
+        "val_bpc": 1.9125,
+        "val_ppl": 3.76,
+        "full_latency_ms_b32": 65.38,
+        "causal_knockouts": null,
+        "adaptive_exit_sweep": null,
+        "train_sec": 397.8,
+        "peak_vram_gb": 0.72
+      }
+    }
+  },
+  "benchmark3_cifar10_3way": {
+    "dataset": "CIFAR-10 official 50,000 train / 10,000 test",
+    "epochs": 20,
+    "batch_size": 384,
+    "label_smoothing": 0.1,
+    "vit_budget": {
+      "omni_params": 1103958,
+      "omni_macs": 81345664,
+      "vit_params": 1126090,
+      "vit_macs": 81484464,
+      "param_rel_diff": 0.02005,
+      "mac_rel_diff": 0.00171
+    },
+    "models": {
+      "StandardViT_2DRoPE": {
+        "params": 1126090,
+        "macs": 81484464,
+        "best_test_top1_pct": 83.62,
+        "vflip_test_top1_pct": 42.85,
+        "vflip_drop_pct": 40.77,
+        "causal_knockouts": null,
+        "adaptive_exit": null,
+        "train_sec": 869.94,
+        "peak_vram_gb": 2.042
+      },
+      "OmniHopfViT_D4Dogma": {
+        "params": 1092134,
+        "macs": 81207936,
+        "best_test_top1_pct": 64.62,
+        "vflip_test_top1_pct": 64.6,
+        "vflip_drop_pct": 0.02,
+        "causal_knockouts": null,
+        "adaptive_exit": null,
+        "train_sec": 678.23,
+        "peak_vram_gb": 2.125
+      },
+      "OmniHopfViT_Dir2D": {
+        "params": 1103958,
+        "macs": 81345664,
+        "best_test_top1_pct": 82.72,
+        "vflip_test_top1_pct": 41.94,
+        "vflip_drop_pct": 40.78,
+        "causal_knockouts": {
+          "ctc_knockout_eta0_lam0_acc_pct": 66.16,
+          "ctc_delta_pct": -16.56,
+          "dir_scan_knockout_acc_pct": 80.45,
+          "dir_scan_delta_pct": -2.27,
+          "both_knockout_acc_pct": 63.38,
+          "both_delta_pct": -19.34
+        },
+        "adaptive_exit": {
+          "exit_entropy_threshold": 0.2,
+          "early_exit_pct": 19.2,
+          "adaptive_top1_pct": 82.73
+        },
+        "train_sec": 883.3,
+        "peak_vram_gb": 2.115
+      }
+    },
+    "paired_bootstrap": {
+      "Dir2D_vs_D4Dogma": {
+        "diff_a_minus_b_pct": 18.1,
+        "ci95_low_pct": 17.12,
+        "ci95_high_pct": 19.06,
+        "p_value_two_sided": 0.0
+      },
+      "Dir2D_vs_StandardViT": {
+        "diff_a_minus_b_pct": -0.9,
+        "ci95_low_pct": -1.54,
+        "ci95_high_pct": -0.24,
+        "p_value_two_sided": 0.0066
+      },
+      "D4Dogma_vs_StandardViT": {
+        "diff_a_minus_b_pct": -19.0,
+        "ci95_low_pct": -19.96,
+        "ci95_high_pct": -18.05,
+        "p_value_two_sided": 0.0
+      }
+    }
+  }
+}

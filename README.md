@@ -4,7 +4,7 @@
 
 > **Preprint (28 pages, 6 figures, 14 tables):** [`paper/main.pdf`](paper/main.pdf) · **arXiv Metadata & Abstract:** [`paper/ARXIV_METADATA.md`](paper/ARXIV_METADATA.md)
 
-This repository contains the complete clean-room codebase, theoretical derivations, camera-ready preprint, C++20/CUDA/Triton kernels, and audited `4× NVIDIA H100` benchmark archives from Axionic Labs' research program on **Boundary-Value Complex-Phase Transformers** (`HopfV5`, `HopfV6MetaNet`, and `OmniHopf`) across **8×8 Othello**, **9×9 & 19×19 Go**, **2D PDEs**, **Vision**, **Language Modeling**, and **Formal Equational Proofs**.
+This repository contains the complete clean-room codebase, theoretical derivations, camera-ready preprint, C++20/AVX2/CUDA/Triton kernels, and audited `4× NVIDIA H100` & local RTX 4050 benchmark archives from Axionic Labs' research program on **Boundary-Value Complex-Phase Transformers** (`HopfV5`, `HopfV6MetaNet`, `OmniHopf`) and **Dihedral-Equivariant Complex-Phase Quadrature NNUE** (`Hopf-NNUE`) across **8×8 Othello**, **9×9, 13×13 & 19×19 Go**, **2D PDEs**, **Vision**, **Language Modeling**, and **Formal Equational Proofs**.
 
 Every quantitative metric below is directly verifiable against the raw JSON benchmark logs in [`results/`](results/).
 
@@ -91,22 +91,38 @@ Sources: [`results/go_and_nongame_h100/`](results/go_and_nongame_h100/).
 
 - **`19×19` Exact Go Ladders (`4,000 / 1,000`, `d = 5..14` off-corridor decoys):** `HopfGoNet_5stepKS` (`35.3K` P, `8.85M` MACs) achieves **`100.00%`** (`BCE = 0.0000`) vs. `2L RoPE2D-ViT` (`54.90%`, `2.75×` MACs) and `4L RoPE2D-ViT` (`66.00%`, `9.5×` MACs).
 - **2D Darcy Flow PDE (`64×64`, Li et al. ICLR 2021 FNO benchmark, 3 seeds):** `HermitianCTC-PDE` (`662K` P, `724M` MACs) achieves **`2.691% ± 0.024%`** rel `L₂`, beating `2.56×`-MAC `IsoFlop-ResNet2D` (`2.865%`, `p = 3.16e-10`) while trailing spectral `FNO-2D` (`2.384%`, `3.6×` larger).
-- **Official CIFAR-10 Vision Boundary (`50K / 10K`, 150 epochs):** Strict `D₄`-invariant `HermitianCTC-ViT` (`89.07%`) trails iso-param `RoPE2D-ViT` (`91.56%`, `-2.49%`), cleanly delineating why gravity-oriented natural images require directional (non-`D₄`-isotropic) transport—resolved by **`OmniHopf`** below.
+- **Official CIFAR-10 Vision Boundary (`50K / 10K`, 150 epochs):** Strict `D₄`-invariant `HermitianCTC-ViT` (`89.07%`) trails iso-param `RoPE2D-ViT` (`91.56%`, `-2.49%`), cleanly delineating why gravity-oriented natural images require directional (non-`D₄`-isotropic) transport—verified and resolved by **`OmniHopfViT_Dir2D`** below.
+
+### 2.3 Zero-Shot Multi-Scale Go Tactics (`9×9 → 13×13 → 19×19`) & Live `40`-Game `go_tree.dll` MCTS H2H
+
+Source: [`go_expanded_report.json`](results/go_and_nongame_h100/go_expanded_report.json) (strict iso-param `+1.62%` & iso-MAC `+0.80%` favoring `RoPE2D-ResNet-Go`, trained **only** on `9×9`).
+
+| Go Benchmark | `HopfV6-Go` (`515.5K` P, `49.6M` MACs) | `RoPE2D-ResNet-Go` (`523.9K` P, `50.0M` MACs) | Delta / Finding |
+|---|---:|---:|:---|
+| **`9×9` Tactics (ID)** | **`89.00%`** (`100.0%` Ladder, `66.1%` Semeai) | `79.67%` (`69.2%` Ladder, **`75.6%`** Semeai) | **`+9.33%`** overall (`+30.8%` ladders) |
+| **`13×13` Tactics (Zero-Shot)** | **`77.33%`** (`77.9%` Ladder) | `68.67%` (`50.8%` Ladder) | **`+8.66%`** zero-shot (`RoPE2D` ladders collapse to chance) |
+| **`19×19` Tactics (Zero-Shot)** | **`65.17%`** (`58.3%` Ladder) | `62.67%` (`49.6%` Ladder) | **`+2.50%`** zero-shot across 4.5× larger board |
+| **Live 40g `9×9` MCTS (`128` sims/mv)** | `13–0–27` (`32.5%`, `109.2 sims/s`) | **`27–0–13` (`67.5%`, `73.1 sims/s`)** | **`-127.0 Elo [-269.4, +0.0]` (`p=0.051`)** — lacks local `3×3` conv blocks for Semeai |
+
+*Surgical Causal Knock-Outs (`HopfV6-Go`):* `ablate_ray` drops `89.0% → 45.7%` (`-43.3%`), `ablate_plaquette` drops `89.0% → 78.0%` (`-11.0%`), and `ablate_soliton` gives `0.0%` delta (`AdaptiveZ2Soliton` pruned for Go under Invariant #1; next-gen Go architecture pairs `RayHolonomy` + `PlaquetteTwist` with local `D₄` `3×3` conv blocks).
 
 ---
 
 ## 3. `OmniHopf`: Unifying Complex-Phase Attention with Mainstream Language & Vision
 
-Implementation: [`src/othello_hopf/models/omni_hopf.py`](src/othello_hopf/models/omni_hopf.py) · Theory: [`docs/UNIFIED_ML_THEORY_OMNIHOPF.md`](docs/UNIFIED_ML_THEORY_OMNIHOPF.md) · Benchmark JSON: [`omni_hopf_benchmark_report.json`](results/omni_hopf_vision_lm/omni_hopf_benchmark_report.json) (strict iso-MAC parity: `Baseline MACs ≥ OmniHopf MACs`).
+Implementation: [`src/othello_hopf/models/omni_hopf.py`](src/othello_hopf/models/omni_hopf.py) · Theory: [`docs/UNIFIED_ML_THEORY_OMNIHOPF.md`](docs/UNIFIED_ML_THEORY_OMNIHOPF.md) · Benchmark JSONs: [`omni_hopf_benchmark_report.json`](results/omni_hopf_vision_lm/omni_hopf_benchmark_report.json), [`omni_hopf_expanded_report.json`](results/omni_hopf_vision_lm/omni_hopf_expanded_report.json) (strict iso-param `±2.6%` & iso-MAC parity: `Baseline MACs ≥ OmniHopf MACs`).
 
 | Modality & Benchmark | Model | Params | Exact MACs | Primary Result | Key Takeaway |
 |---|---|---:|---:|:---|:---|
-| **Language — 2-Ch Modular Parity** (`T=64`, OOD `T=128`) | **`OmniHopfLM`** | **`182.8K`** (`-19.6%`) | **`16.66M`** | **ID-Long `98.65%` · OOD-2× `49.74%`** | **`+74.57%` over GPT** (`L/2` mid-tap alone = `98.65%`) |
-| **Language — 2-Ch Modular Parity** (`T=64`, OOD `T=128`) | `StandardGPTBaseline` (1D-RoPE+SwiGLU) | `227.4K` | `16.80M` | ID-Long `24.08%` · OOD-2× `25.16%` | Trapped at exact 4-class chance (`25%`) |
-| **Language — Natural Text Char-LM** (`T=128`) | **`OmniHopfLM`** (Iso-Param Ablation) | `414.2K` | `79.49M` | **Real `3.607` → +CTC `3.539` → +Scan `3.416 BPC`** | **`-0.191 BPC` causal lift on real text** (`6.3%` `L/2` early exit) |
-| **Vision — Joint Gravity + Contour Parity** (`32×32`) | **`OmniHopfViT_Dir2D`** | **`199.5K`** (`-19.6%`) | **`17.78M`** | **Joint `100.00%` · Gravity `100%` · Parity `100%`** | **Solves both gravity and long-range holonomy** |
-| **Vision — Joint Gravity + Contour Parity** (`32×32`) | `StandardViT_2DRoPE` | `248.2K` | `18.15M` | Joint `50.39%` · Gravity `100%` · Parity `50.39%` | Gets gravity, fails contour parity (chance) |
-| **Vision — Joint Gravity + Contour Parity** (`32×32`) | `OmniHopfViT_D4Dogma` (CIFAR repro) | `88.7K` | `16.65M` | Joint `23.05%` · Gravity `46.68%` · Parity `50.20%` | Reproduces `D₄` gravity blindness cleanly |
+| **Language — Dyck-2 Depth × Parity** (`T=64 → OOD T=128`) | **`OmniHopfLM`** (`L=4, Dc=48`) | **`446.8K`** | **`35.64M`** | **ID `100.00%` · OOD-2× `99.96%`** | **`+75.26%` OOD-2× win** (`3.22×` faster; `Scan=0` drops to `12.23%`) |
+| **Language — Dyck-2 Depth × Parity** (`T=64 → OOD T=128`) | `StandardGPTBaseline` (`L=12, D=64`) | `458.3K` | `36.10M` | ID `99.98%` · OOD-2× `24.70%` | Fails length extrapolation despite 3× depth |
+| **Language — `S₅` Non-Abelian Word** (`120` perms, `NC¹`) | `OmniHopfLM` vs `StandardGPT` | `457.6K / 459.5K` | `36.3M / 36.6M` | OOD `0.90%` vs `0.89%` (chance `0.83%`) | Confirms theoretical abelian `U(1)` vs non-abelian `SU(2)` boundary |
+| **Language — Real Natural Text Byte-LM** (`T=256`, file-disjoint `2.23MB/357KB`) | **`OmniHopfLM`** (`L=4, Dc=80`, tied mid) | `1.260M` | **`500.09M`** | **Val `1.8794 BPC` · `3.68 PPL`** | **Beats GPT (`-0.0331 BPC`)**; `CTC=0` `+1.46`, `Scan=0` `+2.07 BPC`; `1.41×` `L/2` exit |
+| **Language — Real Natural Text Byte-LM** (`T=256`, file-disjoint) | `StandardGPTBaseline` (`L=14, D=96`) | `1.256M` (`-0.37%`) | `501.00M` | Val `1.9125 BPC` · `3.76 PPL` | Strictly iso-param & iso-MAC baseline |
+| **Vision — Official CIFAR-10** (`50K / 10K`, 20ep, 3-way) | **`OmniHopfViT_Dir2D`** (`L=4, Dc=80`) | `1.104M` | `81.35M` | **Top-1 `82.72%`** (VFlip drop `+40.78%`) | **`+18.10%` over `D4Dogma` (`p < 1e-300`)**; closes `95.3%` of gravity gap (`-0.90%` vs 9L ViT) |
+| **Vision — Official CIFAR-10** (`50K / 10K`, 20ep, 3-way) | `OmniHopfViT_D4Dogma` (`d4_isotropic`) | `1.092M` | `81.21M` | Top-1 `64.62%` (VFlip drop `+0.02%`) | Proves `D₄` vertical-flip invariance directly causes CIFAR-10 penalty |
+| **Vision — Official CIFAR-10** (`50K / 10K`, 20ep, 3-way) | `StandardViT_2DRoPE` (`L=9, D=120`) | `1.126M` | `81.48M` | **Top-1 `83.62%`** (VFlip drop `+40.77%`) | `2.25×`-deeper real ViT retains `+0.90%` edge (`[-1.54%, -0.24%]`) |
+| **Vision — Joint Gravity + Contour Parity** (`32×32`) | **`OmniHopfViT_Dir2D`** vs `StandardViT` | `199.5K / 248.2K` | `17.8M / 18.2M` | **Joint `100.00%`** vs `50.39%` | Solves both gravity orientation and long-range holonomy parity |
 
 ---
 
@@ -137,7 +153,34 @@ Controlled 4-way H100 ablation (`4,096` sims, `Ex22` `166.4 MNPS` C++20 YBWC sol
 | **`Phase-2 (Ep 4) + Pure PUCT (D4-TT + Exact Bounds + LCB)`** | **`20–5–15` (`56.2%`, `+43.7`, `0` LL)** | `13–8–19` (`42.5%`, `-52.5`) | **`33–13–34`** | **`-4.3`** |
 
 - **Ablation Discipline:** This controlled ablation proved that high-beta exponential free-energy backups (`beta_eff ≈ 10.1` at `4,096` sims) amplify noisy leaf estimates and cost `-79.8` to `-132.4 Elo` versus **Pure PUCT + 8-way `D₄` TT cache (`16.1%` hit rate) + Exact Proof Bounds + KataGo LCB**.
-- **Honest Equal-Clock Audit (`RUN-018` Ep-8 Probe, Zero Book):** Pooled across 80 games, `HopfV6MetaNet-Champ` ties `Edax-L21` (`35–10–35`, `50.0%`), trails `Egaroucid-L21` by `-57.0 Elo` over 160 games (`54–26–80`, `41.9%`), and scores `10–9–21` (`36.2%`, `-98.1 Elo`, `clock = 1.14×`) vs. calibrated `Egaroucid-1s`. This cleanly isolates the next architectural frontier for `8×8` Othello: bridging the `4,000×` node-rate / 15-ply depth gap between single-GPU `23K NPS` PUCT-MCTS and `100M+ NPS` AVX2 SIMD Multi-ProbCut Alpha-Beta via hybrid distilled NNUE/SIMD search + `26e` Exact / `30e` WDL + lossless `.xbook`.
+- **Honest Equal-Clock Audit (`RUN-018` Ep-8 Probe, Zero Book):** Pooled across 80 games, `HopfV6MetaNet-Champ` ties `Edax-L21` (`35–10–35`, `50.0%`), trails `Egaroucid-L21` by `-57.0 Elo` over 160 games (`54–26–80`, `41.9%`), and scores `10–9–21` (`36.2%`, `-98.1 Elo`, `clock = 1.14×`) vs. calibrated `Egaroucid-1s`. This cleanly isolated the `4,000×` node-rate / 15-ply depth gap between single-GPU `23K NPS` PUCT-MCTS and `100M+ NPS` AVX2 SIMD Multi-ProbCut Alpha-Beta—directly motivating **`Hopf-NNUE`** below.
+
+---
+
+## 5. `Hopf-NNUE`: Clean-Room C++20 AVX2 Dihedral-Equivariant Complex-Phase Quadrature NNUE
+
+Theory & `HOPFNNU1` Binary Spec: [`docs/HOPF_NNUE_THEORY_SPEC.md`](docs/HOPF_NNUE_THEORY_SPEC.md) · Model: [`src/othello_hopf/models/hopf_nnue.py`](src/othello_hopf/models/hopf_nnue.py) · C++20 AVX2 Engine: [`cpp/othello_hopf_nnue.cpp`](cpp/othello_hopf_nnue.cpp) · Audited JSONs: [`results/hopf_nnue_v1/`](results/hopf_nnue_v1/).
+
+`Hopf-NNUE` distills our `2.7297`-MAE `HopfV6MetaNet-Champ` (`ema_best_ep7.pt`, `T=2`) + exact C++20 endgame solves into a **`17.38 MB` `int16` C++20 AVX2/BMI2 search engine** featuring:
+
+- **Exact `D₄ × Z₂` Burnside-Quotient Symmetry (`0` integer diff):** `10` clean-room pattern families (`42` instances, `114,696` states) compressed `3.69×` into `2,471,510` canonical parameters with `O(flips)` incremental `int16[64]` updates and exact `0`-discrepancy Python ↔ C++20 parity (`200` random + `100` XOT boards + `400` `D₄` transforms + `1,000+` incremental moves + `30` exact endgames).
+- **6-Op AVX2 Hopf Quadrature + Dirichlet Boundary Globals:** `_mm256_mulhi_epi16(u << 4, v << 4) == (u * v) >> 8` (exhaustively verified over all `262,144` pairs) + `8` exact global boundary features (`χ_bc` stability, mobility, potential mobility, disc diff, `β₀` parity).
+- **Distillation & Ablation Proof (`495,007` Zero-Leakage Boards, `3.5 min` RTX 4050):** `Hopf-NNUE v1` (`int16` Val MAE **`4.5402d`**, **`91.65%` WDL**) beats an optimally tuned Classical Linear-Only pattern baseline (`5.5350d`, `90.02%`) by **`-0.9948d` across all `14/14` game stages** (`-1.4343d` at midgame-to-endgame handoff `stage_10`). Causal knockouts: `q = 0` (`+0.1432d`, `+0.2788d` exact `≤14e`), `g = 0` (`+1.0599d`).
+- **Calibrated Multi-Stage ProbCut & Lazy SMP PVS (`v1.1`):** `240` MPC entries (`90` direct C++20 OLS fits, mean `R² = 0.9659`; `3.34×` fewer nodes at `d=8`, `6.24×` at `d=10`, `b_eff = 1.90`; `12.66 MNPS` P-core raw eval).
+
+### Live Local Equal-Wall-Clock Paired XOT Showdown (`8T vs 8T`, `-nobook`, Strict `clock_ratio ≤ 0.95x`)
+
+| Matchup (`hopf_nnue_v1_mpc.hnnue`, Laptop CPU) | Games | W–D–L | Score (%) | Elo [95% Boot CI] | Avg Depth | Clock Ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| **`Hopf-NNUE (8T CPU)` vs `HopfV6-Champ` (RTX 4050 T=2 PUCT)** | `30` | **`22–0–8`** | **`73.3%`** | **`+175.7 [+70.4, +325.2]`** (`0` LL) | `9.55` | `0.950×` (`108.5 vs 114.3 ms`) |
+| **`Hopf-NNUE (MPC)` vs `Hopf-NNUE (No-MPC)` (`40 ms`)** | `40` | **`21–3–16`** | **`56.3%`** | **`+43.7 [-52.5, +147.2]`** | `8.79` | `0.946×` (`25.7 vs 27.2 ms`) |
+| **`Hopf-NNUE v1.1` vs `Egaroucid 7.8.2 SIMD (-time 200ms)`** | `30` | **`19–0–11`** | **`63.3%`** | **`+94.9 [+23.2, +175.7]`** (`p=0.024`, `0` LL) | **`14.25`** | **`0.851×`** (`159.5 vs 187.5 ms`) |
+| **`Hopf-NNUE v1.1` vs `Egaroucid 7.8.2 L18`** | `24` | `8–3–13` | `39.6%` | **`-73.5 [-172.1, +0.0]`** (`+300.3` over v1.0) | **`14.57`** | **`0.871×`** (`225.3 vs 258.6 ms`) |
+| **`Hopf-NNUE v1.1` vs `Egaroucid 7.8.2 L15`** | `40` | `8–4–28` | `25.0%` | `-190.8 [-301.3, -107.5]` (`+128.1` over v1.0) | `13.61` | `0.899×` (`123.0 vs 136.7 ms`) |
+| **`Hopf-NNUE v1.1` vs `Egaroucid 7.8.2 L12`** | `40` | `13–2–25` | `35.0%` | `-107.5 [-190.8, -43.7]` (`+120.0` over v1.0) | `12.19` | `0.948×` (`58.9 vs 62.1 ms`) |
+| **`Hopf-NNUE v1.1` vs `Egaroucid 7.8.2 L10`** | `40` | `12–2–26` | `32.5%` | `-127.0 [-240.8, -34.9]` (`+87.9` over v1.0) | `10.66` | `0.939×` (`27.7 vs 29.5 ms`) |
+
+*Honest Diagnostic:* Under `-time 200ms`, Egaroucid 7.8.2 searches `10@100%` midgame + `26@88%/20@100%` exact endgames (`187.5 ms/mv`), where `Hopf-NNUE v1.1` (`14.25` plies in `159.5 ms/mv`) wins `+94.9 Elo` with zero losing pairs. Fixed `-l 12/15/18` activates Egaroucid's aggressive `74%`-MPC schedule; matching depth at `L12` (`12.19` vs `12`) cleanly isolates the remaining gap to first-pass `hopf_nnue_v1` evaluation accuracy (`4.54d` Val MAE from a 3.5-minute laptop distillation run). A `HopfV6 + Hopf-NNUE` GPU-root hybrid lost `-19.0 Elo` vs pure `Hopf-NNUE` on `L15` due to GPU root latency (`27.6%` of wall clock) and was dropped per Invariant #1.
 
 ---
 
@@ -157,6 +200,7 @@ pip install -e ".[dev]"
 # Linux / H100 / Colab (GCC 11+ with AVX2/BMI2)
 g++ -O3 -std=c++20 -march=native -shared -fPIC -pthread cpp/othello_core.cpp -o src/othello_hopf/game/libothello_core.so
 g++ -O3 -std=c++20 -march=native -shared -fPIC -pthread cpp/othello_tree.cpp -o src/othello_hopf/search/libothello_tree.so
+g++ -O3 -std=c++20 -march=native -mavx2 -mbmi2 -shared -fPIC -pthread cpp/othello_hopf_nnue.cpp -o src/othello_hopf/search/libothello_hopf_nnue.so
 g++ -O3 -std=c++20 -march=native -shared -fPIC -pthread cpp/othello_selfplay_pool.cpp -o src/othello_hopf/rl/libothello_selfplay_pool.so
 
 # Or via helper scripts:
@@ -167,7 +211,7 @@ python scripts/build_tree.py
 ### 3. Run Unit, Symmetry & Invariant Verification Suites
 
 ```bash
-pytest -q tests/test_hopf_v6.py tests/test_svoi_meta_core.py tests/test_omni_hopf_vision_language.py tests/test_endgame_24e_30wdl.py
+pytest -q tests/test_hopf_v6.py tests/test_svoi_meta_core.py tests/test_omni_hopf_vision_language.py tests/test_omni_hopf_expanded.py tests/test_endgame_24e_30wdl.py tests/test_hopf_nnue_model.py tests/test_hopf_nnue_engine.py tests/test_hopf_nnue_parity.py
 ```
 
 ### 4. Reproduce Core Benchmarks

@@ -1,0 +1,589 @@
+{
+  "benchmark_suite": "Division5_Go_Expanded_Local_v1",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cpp_go_core": true,
+  "cpp_go_tree": true,
+  "seed": 42,
+  "total_wall_sec": 8103.05,
+  "part1_multiscale_tactical_zeroshot": {
+    "train_samples_9x9": 3000,
+    "test_samples_per_scale": 600,
+    "epochs": 24,
+    "budget_9x9": {
+      "hopf_params": 515488,
+      "hopf_macs_9x9": 49599472,
+      "baseline_params": 523865,
+      "baseline_macs_9x9": 49996108,
+      "param_rel_diff": 0.01625,
+      "mac_rel_diff": 0.008
+    },
+    "models": {
+      "HopfV6-Go": {
+        "params": 515488,
+        "macs_9x9": 49599472,
+        "macs_13x13": 127733488,
+        "macs_19x19": 386327696,
+        "eval_9x9_id": {
+          "board_size": 9,
+          "top1_move_acc_pct": 89.0,
+          "value_mae": 0.1928,
+          "value_sign_acc_pct": 91.0,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 100.0,
+              "value_mae": 0.004,
+              "value_sign_acc_pct": 100.0
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 97.22,
+              "value_mae": 0.0685,
+              "value_sign_acc_pct": 97.22
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 66.11,
+              "value_mae": 0.5689,
+              "value_sign_acc_pct": 72.78
+            }
+          }
+        },
+        "eval_13x13_zeroshot": {
+          "board_size": 13,
+          "top1_move_acc_pct": 77.33,
+          "value_mae": 0.3816,
+          "value_sign_acc_pct": 81.83,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 77.92,
+              "value_mae": 0.4438,
+              "value_sign_acc_pct": 77.92
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 94.44,
+              "value_mae": 0.1287,
+              "value_sign_acc_pct": 94.44
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 59.44,
+              "value_mae": 0.5513,
+              "value_sign_acc_pct": 74.44
+            }
+          }
+        },
+        "eval_19x19_zeroshot": {
+          "board_size": 19,
+          "top1_move_acc_pct": 65.17,
+          "value_mae": 0.6263,
+          "value_sign_acc_pct": 68.83,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 58.33,
+              "value_mae": 0.8343,
+              "value_sign_acc_pct": 58.33
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 87.78,
+              "value_mae": 0.2404,
+              "value_sign_acc_pct": 88.33
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 51.67,
+              "value_mae": 0.735,
+              "value_sign_acc_pct": 63.33
+            }
+          }
+        },
+        "causal_knockouts": {
+          "ablate_ray": {
+            "9x9": {
+              "board_size": 9,
+              "top1_move_acc_pct": 45.67,
+              "value_mae": 1.0439,
+              "value_sign_acc_pct": 47.33,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 49.17,
+                  "value_mae": 0.9795,
+                  "value_sign_acc_pct": 50.42
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 42.78,
+                  "value_mae": 1.0621,
+                  "value_sign_acc_pct": 46.11
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 43.89,
+                  "value_mae": 1.1115,
+                  "value_sign_acc_pct": 44.44
+                }
+              }
+            },
+            "13x13": {
+              "board_size": 13,
+              "top1_move_acc_pct": 40.83,
+              "value_mae": 1.1328,
+              "value_sign_acc_pct": 41.67,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 0.996,
+                  "value_sign_acc_pct": 50.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 22.78,
+                  "value_mae": 1.3822,
+                  "value_sign_acc_pct": 26.11
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 46.67,
+                  "value_mae": 1.0657,
+                  "value_sign_acc_pct": 46.11
+                }
+              }
+            },
+            "19x19": {
+              "board_size": 19,
+              "top1_move_acc_pct": 37.83,
+              "value_mae": 1.2236,
+              "value_sign_acc_pct": 37.17,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 0.9991,
+                  "value_sign_acc_pct": 50.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 16.67,
+                  "value_mae": 1.5817,
+                  "value_sign_acc_pct": 14.44
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 42.78,
+                  "value_mae": 1.1648,
+                  "value_sign_acc_pct": 42.78
+                }
+              }
+            }
+          },
+          "ablate_plaquette": {
+            "9x9": {
+              "board_size": 9,
+              "top1_move_acc_pct": 78.0,
+              "value_mae": 0.338,
+              "value_sign_acc_pct": 83.5,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 99.58,
+                  "value_mae": 0.0121,
+                  "value_sign_acc_pct": 99.58
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 65.56,
+                  "value_mae": 0.5529,
+                  "value_sign_acc_pct": 72.78
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 61.67,
+                  "value_mae": 0.5579,
+                  "value_sign_acc_pct": 72.78
+                }
+              }
+            },
+            "13x13": {
+              "board_size": 13,
+              "top1_move_acc_pct": 65.0,
+              "value_mae": 0.5917,
+              "value_sign_acc_pct": 71.0,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 77.92,
+                  "value_mae": 0.4395,
+                  "value_sign_acc_pct": 77.92
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 57.78,
+                  "value_mae": 0.7442,
+                  "value_sign_acc_pct": 63.33
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 55.0,
+                  "value_mae": 0.6421,
+                  "value_sign_acc_pct": 69.44
+                }
+              }
+            },
+            "19x19": {
+              "board_size": 19,
+              "top1_move_acc_pct": 52.67,
+              "value_mae": 0.8397,
+              "value_sign_acc_pct": 58.33,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 60.42,
+                  "value_mae": 0.7927,
+                  "value_sign_acc_pct": 60.42
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 45.0,
+                  "value_mae": 0.9693,
+                  "value_sign_acc_pct": 51.67
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 0.7729,
+                  "value_sign_acc_pct": 62.22
+                }
+              }
+            }
+          },
+          "ablate_soliton": {
+            "9x9": {
+              "board_size": 9,
+              "top1_move_acc_pct": 89.17,
+              "value_mae": 0.1934,
+              "value_sign_acc_pct": 91.0,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 100.0,
+                  "value_mae": 0.004,
+                  "value_sign_acc_pct": 100.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 97.22,
+                  "value_mae": 0.069,
+                  "value_sign_acc_pct": 97.22
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 66.67,
+                  "value_mae": 0.5702,
+                  "value_sign_acc_pct": 72.78
+                }
+              }
+            },
+            "13x13": {
+              "board_size": 13,
+              "top1_move_acc_pct": 77.17,
+              "value_mae": 0.3819,
+              "value_sign_acc_pct": 81.67,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 77.92,
+                  "value_mae": 0.4439,
+                  "value_sign_acc_pct": 77.92
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 94.44,
+                  "value_mae": 0.1292,
+                  "value_sign_acc_pct": 94.44
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 58.89,
+                  "value_mae": 0.5518,
+                  "value_sign_acc_pct": 73.89
+                }
+              }
+            },
+            "19x19": {
+              "board_size": 19,
+              "top1_move_acc_pct": 65.17,
+              "value_mae": 0.6266,
+              "value_sign_acc_pct": 68.83,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 58.33,
+                  "value_mae": 0.8345,
+                  "value_sign_acc_pct": 58.33
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 87.78,
+                  "value_mae": 0.2406,
+                  "value_sign_acc_pct": 88.33
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 51.67,
+                  "value_mae": 0.7355,
+                  "value_sign_acc_pct": 63.33
+                }
+              }
+            }
+          },
+          "ablate_ray_and_plaquette": {
+            "9x9": {
+              "board_size": 9,
+              "top1_move_acc_pct": 36.33,
+              "value_mae": 1.2568,
+              "value_sign_acc_pct": 36.83,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 1.0001,
+                  "value_sign_acc_pct": 50.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 10.56,
+                  "value_mae": 1.734,
+                  "value_sign_acc_pct": 12.22
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 43.89,
+                  "value_mae": 1.1218,
+                  "value_sign_acc_pct": 43.89
+                }
+              }
+            },
+            "13x13": {
+              "board_size": 13,
+              "top1_move_acc_pct": 36.83,
+              "value_mae": 1.26,
+              "value_sign_acc_pct": 36.83,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 1.0006,
+                  "value_sign_acc_pct": 50.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 9.44,
+                  "value_mae": 1.8001,
+                  "value_sign_acc_pct": 9.44
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 46.67,
+                  "value_mae": 1.0657,
+                  "value_sign_acc_pct": 46.67
+                }
+              }
+            },
+            "19x19": {
+              "board_size": 19,
+              "top1_move_acc_pct": 34.5,
+              "value_mae": 1.3045,
+              "value_sign_acc_pct": 34.5,
+              "by_family": {
+                "ladder": {
+                  "count": 240,
+                  "top1_move_acc_pct": 50.0,
+                  "value_mae": 1.0005,
+                  "value_sign_acc_pct": 50.0
+                },
+                "atari": {
+                  "count": 180,
+                  "top1_move_acc_pct": 5.56,
+                  "value_mae": 1.8712,
+                  "value_sign_acc_pct": 5.56
+                },
+                "semeai": {
+                  "count": 180,
+                  "top1_move_acc_pct": 42.78,
+                  "value_mae": 1.1432,
+                  "value_sign_acc_pct": 42.78
+                }
+              }
+            }
+          }
+        },
+        "train_sec": 510.58,
+        "peak_vram_gb": 0.432
+      },
+      "RoPE2D-ResNet-Go": {
+        "params": 523865,
+        "macs_9x9": 49996108,
+        "macs_13x13": 125699692,
+        "macs_19x19": 368285548,
+        "eval_9x9_id": {
+          "board_size": 9,
+          "top1_move_acc_pct": 79.67,
+          "value_mae": 0.476,
+          "value_sign_acc_pct": 81.83,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 69.17,
+              "value_mae": 0.8606,
+              "value_sign_acc_pct": 68.75
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 97.78,
+              "value_mae": 0.0703,
+              "value_sign_acc_pct": 97.22
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 75.56,
+              "value_mae": 0.3691,
+              "value_sign_acc_pct": 83.89
+            }
+          }
+        },
+        "eval_13x13_zeroshot": {
+          "board_size": 13,
+          "top1_move_acc_pct": 68.67,
+          "value_mae": 0.5662,
+          "value_sign_acc_pct": 73.0,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 50.83,
+              "value_mae": 0.9697,
+              "value_sign_acc_pct": 52.08
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 97.78,
+              "value_mae": 0.0611,
+              "value_sign_acc_pct": 98.33
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 63.33,
+              "value_mae": 0.5334,
+              "value_sign_acc_pct": 75.56
+            }
+          }
+        },
+        "eval_19x19_zeroshot": {
+          "board_size": 19,
+          "top1_move_acc_pct": 62.67,
+          "value_mae": 0.6495,
+          "value_sign_acc_pct": 66.67,
+          "by_family": {
+            "ladder": {
+              "count": 240,
+              "top1_move_acc_pct": 49.58,
+              "value_mae": 0.9832,
+              "value_sign_acc_pct": 50.0
+            },
+            "atari": {
+              "count": 180,
+              "top1_move_acc_pct": 95.56,
+              "value_mae": 0.0955,
+              "value_sign_acc_pct": 96.11
+            },
+            "semeai": {
+              "count": 180,
+              "top1_move_acc_pct": 47.22,
+              "value_mae": 0.7585,
+              "value_sign_acc_pct": 59.44
+            }
+          }
+        },
+        "causal_knockouts": null,
+        "train_sec": 738.62,
+        "peak_vram_gb": 0.391
+      }
+    }
+  },
+  "part2_go9_mcts_40game_h2h": {
+    "dataset_gen": {
+      "num_games": 120,
+      "num_positions": 10947,
+      "oracle_sims_per_move": 96,
+      "total_sims": 1073952,
+      "gen_seconds": 172.48,
+      "oracle_sims_per_sec": 6226.7,
+      "cpp_go_core": true,
+      "cpp_go_tree": true
+    },
+    "budget_9x9": {
+      "hopf_params": 515488,
+      "hopf_macs_9x9": 49599472,
+      "baseline_params": 523865,
+      "baseline_macs_9x9": 49996108,
+      "param_rel_diff": 0.01625,
+      "mac_rel_diff": 0.008
+    },
+    "val_metrics": {
+      "HopfV6-Go9": {
+        "params": 515488,
+        "macs_9x9": 49599472,
+        "val_policy_top1_pct": 58.74,
+        "val_policy_ce": 2.6661,
+        "val_value_mae": 0.8457,
+        "val_score_mae": 9.482,
+        "val_own_acc_pct": 79.37,
+        "train_sec": 601.87,
+        "peak_vram_gb": 0.863
+      },
+      "RoPE2D-Go9": {
+        "params": 523865,
+        "macs_9x9": 49996108,
+        "val_policy_top1_pct": 58.31,
+        "val_policy_ce": 2.6646,
+        "val_value_mae": 0.8674,
+        "val_score_mae": 9.75,
+        "val_own_acc_pct": 79.82,
+        "train_sec": 921.33,
+        "peak_vram_gb": 0.79
+      }
+    },
+    "h2h_40_games": {
+      "total_games": 40,
+      "paired_openings": 20,
+      "komi": 6.5,
+      "sims_per_move": 128,
+      "hopf_wins": 13,
+      "draws": 0,
+      "hopf_losses": 27,
+      "hopf_wins_as_black": 6,
+      "hopf_wins_as_white": 7,
+      "mean_hopf_score_margin": -4.67,
+      "paired_bootstrap": {
+        "win_rate_pct": 32.5,
+        "win_rate_ci95_low_pct": 17.5,
+        "win_rate_ci95_high_pct": 50.0,
+        "elo_diff": -127.0,
+        "elo_ci95_low": -269.4,
+        "elo_ci95_high": 0.0,
+        "p_value_two_sided": 0.0514
+      },
+      "match_wall_sec": 4717.15,
+      "hopf_sims_per_sec": 109.2,
+      "rope_sims_per_sec": 73.1,
+      "total_sims_per_sec": 87.5,
+      "peak_vram_gb": 0.068
+    }
+  }
+}
